@@ -51,7 +51,9 @@ params:
     default: dark
     displayToggle: true
   footer:
-    enable: false
+    enable: true
+    displayPoweredBy: false
+    displayCopyright: false
   displayUpdatedDate: false
   search:
     enable: true

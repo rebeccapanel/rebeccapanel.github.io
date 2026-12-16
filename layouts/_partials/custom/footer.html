@@ -1,0 +1,14 @@
+{{- $fa := eq .context.Lang "fa" -}}
+<div class="rb-footer">
+  <div class="rb-footer-brand">
+    <strong>{{ if $fa }}راهنمای ربکا{{ else }}Rebecca Docs{{ end }}</strong>
+    <span>{{ if $fa }}مستندات پنل ربکا · لایسنس MIT{{ else }}Documentation for the Rebecca panel · MIT License{{ end }}</span>
+  </div>
+  <nav class="rb-footer-links" aria-label="{{ if $fa }}پیوندها{{ else }}Links{{ end }}">
+    <a href="{{ cond $fa "fa/" "" | absURL }}">{{ if $fa }}صفحهٔ اصلی{{ else }}Home{{ end }}</a>
+    <a href="{{ cond $fa "fa/docs/" "docs/" | absURL }}">{{ if $fa }}مستندات{{ else }}Docs{{ end }}</a>
+    <a href="https://github.com/rebeccapanel/Rebecca" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://t.me/RebeccaPanel" target="_blank" rel="noopener noreferrer">{{ if $fa }}کانال تلگرام{{ else }}Telegram{{ end }}</a>
+    <a href="https://github.com/rebeccapanel/Rebecca/releases" target="_blank" rel="noopener noreferrer">{{ if $fa }}دانلود{{ else }}Downloads{{ end }}</a>
+  </nav>
+</div>
