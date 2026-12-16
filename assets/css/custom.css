@@ -257,3 +257,78 @@ footer{padding-block:.75rem !important}
 footer .hextra-footer, .hextra-footer{padding-block:.5rem !important;font-size:.85rem}
 @media(max-width:48rem){.rb-header-right .hextra-search-wrapper{width:72px}.rb-header-right{gap:.3rem}.rb-lang-switcher a{padding:.25rem .3rem}}
 @media(max-width:26rem){.rb-header-right>a.rb-icon-btn{display:none}.rb-logo-text{font-size:.95rem}}
+
+/* Phones: every table row becomes a card, with the column header as a label above each value. */
+@media (max-width: 40rem) {
+	.content .rb-table-wrap {
+		overflow: visible;
+		margin-block: 1rem;
+	}
+	.content .rb-table-wrap table,
+	.content .rb-table-wrap tbody {
+		display: block;
+		width: 100%;
+		min-width: 0;
+	}
+	.content .rb-table-wrap thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+	.content .rb-table-wrap tr {
+		display: block;
+		margin-bottom: 0.85rem;
+		overflow: hidden;
+		border: 1px solid rgb(0 0 0 / 0.12);
+		border-radius: 0.75rem;
+		background: var(--hx-color-white);
+	}
+	html.dark .content .rb-table-wrap tr {
+		border-color: rgb(255 255 255 / 0.14);
+		background: rgb(255 255 255 / 0.03);
+	}
+	.content .rb-table-wrap td,
+	.content .rb-table-wrap td:first-child {
+		position: static;
+		display: block;
+		min-width: 0;
+		max-width: none;
+		padding: 0.6rem 0.9rem;
+		border: 0;
+		border-top: 1px solid rgb(0 0 0 / 0.08);
+		background: transparent;
+		box-shadow: none;
+		text-align: start !important;
+		overflow-wrap: anywhere;
+	}
+	html.dark .content .rb-table-wrap td {
+		border-top-color: rgb(255 255 255 / 0.1);
+	}
+	.content .rb-table-wrap td::before {
+		content: attr(data-label);
+		display: block;
+		margin-bottom: 0.15rem;
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.5;
+		color: rgb(100 100 110);
+	}
+	html.dark .content .rb-table-wrap td::before {
+		color: rgb(160 160 170);
+	}
+	.content .rb-table-wrap td:first-child {
+		border-top: 0;
+		font-weight: 600;
+		background: rgb(0 0 0 / 0.035);
+	}
+	html.dark .content .rb-table-wrap td:first-child {
+		background: rgb(255 255 255 / 0.05);
+	}
+	.content .rb-table-wrap td:empty,
+	.content .rb-table-wrap td[data-label=""]::before {
+		display: none;
+	}
+}

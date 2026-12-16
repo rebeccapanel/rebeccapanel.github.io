@@ -1,3 +1,5 @@
+{{- $labels := slice -}}
+{{- with .THead }}{{ with index . 0 }}{{ range . }}{{ $labels = $labels | append (.Text | plainify) }}{{ end }}{{ end }}{{ end -}}
 <div class="rb-table-wrap" tabindex="0">
 <table>
   {{- with .THead }}
@@ -15,8 +17,8 @@
   <tbody>
     {{- range . }}
     <tr>
-      {{- range . }}
-      <td {{- with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</td>
+      {{- range $i, $cell := . }}
+      <td data-label="{{ index $labels $i }}" {{- with $cell.Alignment }} style="text-align: {{ . }}"{{ end }}>{{ $cell.Text }}</td>
       {{- end }}
     </tr>
     {{- end }}
