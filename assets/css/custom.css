@@ -642,3 +642,30 @@ html.dark .rb-sidebar {
 		background: transparent;
 	}
 }
+
+/* Code blocks: always left-to-right and left-aligned, even on right-to-left pages,
+   and long commands wrap instead of scrolling sideways. */
+.content .hextra-code-block,
+.content .highlight,
+.content pre {
+	direction: ltr;
+	text-align: left;
+}
+.content pre {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	word-break: normal;
+	overflow-x: hidden;
+	padding-inline-end: 3.25rem;
+}
+.content pre code {
+	display: block;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	text-align: left;
+	unicode-bidi: plaintext;
+}
+.content .hextra-code-copy-btn-container {
+	right: 0;
+	left: auto;
+}
