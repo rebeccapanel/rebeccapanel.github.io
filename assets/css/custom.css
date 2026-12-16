@@ -239,3 +239,15 @@ html.dark .rb-header-logo img{filter:none}
 .rb-hamburger{display:none}
 @media(max-width:64rem){.rb-header-nav{display:none}}
 @media(max-width:48rem){.rb-hamburger{display:inline-grid}.rb-header-right .hextra-search-wrapper{width:96px}.rb-header-inner{gap:.6rem;padding-inline:1rem}}
+
+/* Sidebar footer must stay inside bounds (language + theme controls) */
+.hextra-sidebar-container{max-height:calc(100dvh - 64px);overflow-x:hidden}
+.hextra-sidebar-container>div:has(.hextra-language-switcher){position:sticky;bottom:0;max-width:100%;box-sizing:border-box;background:var(--hx-color-white);padding-inline:.75rem;overflow:hidden}
+html.dark .hextra-sidebar-container>div:has(.hextra-language-switcher){background:var(--hx-color-dark)}
+.hextra-sidebar-container>div:has(.hextra-language-switcher)>div{max-width:100%;min-width:0;flex-wrap:wrap;gap:.4rem}
+.hextra-language-switcher{max-width:100%;min-width:0}
+.hextra-language-switcher button,.hextra-language-switcher select{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:48rem){.hextra-sidebar-container{max-height:100dvh;width:min(20rem,88vw)}}
+/* Language/theme live in header only — remove sidebar duplicates */
+.hextra-sidebar-container>div:has(.hextra-language-switcher){display:none !important}
+@media(max-width:48rem){.hextra-sidebar-container{background:var(--hx-color-white);box-shadow:0 0 60px rgb(0 0 0/.25)}html.dark .hextra-sidebar-container{background:var(--hx-color-dark)}}
