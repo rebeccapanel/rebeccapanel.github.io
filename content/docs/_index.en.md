@@ -2,9 +2,6 @@
 title: "Panel overview"
 weight: 1
 description: "The Rebecca panel creates, manages, and troubleshoots users, admins, services, and nodes. Main areas: Users, Account, Settings, Administration, and Reference."
-cascade:
-  params:
-    noindex: true
 ---
 
 The Rebecca panel is for creating, managing, and troubleshooting users, admins, services, and nodes. This guide is organized by the tasks you do in the panel; start with the section that matches your task.
@@ -14,7 +11,11 @@ The Rebecca panel is for creating, managing, and troubleshooting users, admins, 
 - [Users](users/) — create, search, renew, and troubleshoot accounts, on-hold users, single configs, and bulk actions.
 - [Account](account/) — admin messages and automatic alerts in your notifications inbox; your own usage, password, two-factor authentication, and API keys are under Administration.
 - [Settings](settings/) — shared panel behavior, Telegram, subscriptions, and node settings. SSL certificates have their own page under Administration.
-- [Reference](reference/) — the user dialog guide, status guide, sample user rows, and frequently asked questions.
+- [Troubleshooting](troubleshooting/) — fixes for a dashboard that will not open, a node that will not connect, broken links, certificates and updates.
+- [Backup, restore and moving servers](backup-restore/) — export, import, Telegram backups, a new server and switching database.
+- [Security and hardening](security/) — roles, two-factor authentication, API keys, sudo areas, sessions and a checklist.
+- [Contributing to the docs](contributing/) — fix a page, add a guide or translation, and preview the site.
+- [Reference](reference/) — the glossary, user dialog guide, status guide, sample user rows, and frequently asked questions.
 
 <p class="rb-admin-only"><a href="admin/">Open administration guides</a> — admins and roles, services, groups, hosts and nodes, Wallet, Resellers, MyHosts, AI access (MCP), phpMyAdmin, external apps, SSL certificates, subscription placeholders, the Telegram bot, monitoring, and diagnostics, for privileged administrators.</p>
 

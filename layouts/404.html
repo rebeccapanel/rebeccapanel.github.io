@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 — Rebecca Docs</title>
+<link rel="icon" href="{{ "logo.png" | absURL }}">
+<style>
+:root{--accent:#9a3b26;--paper:#f3efe7;--ink:#1c1a17;--text:#3d3831;--dim:#6f675c;--line:#d8d0c2;--surface:#faf7f1}
+html[data-theme=dark]{--accent:#e08a76;--paper:#141210;--ink:#f0ebe3;--text:#cfc8bc;--dim:#9a9184;--line:#322d27;--surface:#1a1714}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--text);font-family:system-ui,"Segoe UI",Roboto,Vazirmatn,sans-serif;line-height:1.7;display:grid;place-items:center;padding:2rem 1.25rem}
+main{width:min(44rem,100%)}.code{font-size:clamp(4rem,14vw,7rem);font-weight:800;line-height:1;color:var(--accent);margin:0}
+h1{color:var(--ink);font-size:clamp(1.4rem,3.5vw,2rem);margin:.6rem 0 .3rem}p{margin:0 0 1.4rem;color:var(--dim)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:34rem){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.col h2{margin:0 0 .5rem;font-size:.95rem;color:var(--ink)}.col ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.col[dir=rtl]{font-family:Vazirmatn,system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.home{display:inline-block;margin-top:1.4rem;padding:.55rem 1.1rem;border-radius:9px;background:var(--accent);color:var(--paper);font-weight:600}.home:hover{text-decoration:none;opacity:.92}
+</style>
+<script>(()=>{let s=null;try{s=localStorage.getItem("color-theme")}catch(e){}document.documentElement.dataset.theme=s==="light"||s==="dark"?s:s==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):"dark"})()</script>
+</head>
+<body>
+<main>
+<p class="code">404</p>
+<h1>This page could not be found · صفحه پیدا نشد</h1>
+<p>The link may be old or mistyped. Try one of these. · لینک ممکن است قدیمی یا اشتباه باشد؛ از این صفحه‌ها ادامه بدهید.</p>
+<div class="cols">
+<div class="col"><h2>English</h2><ul>
+<li><a href="{{ "docs/installation/" | absURL }}">Installation and first setup</a></li>
+<li><a href="{{ "docs/users/" | absURL }}">Users</a></li>
+<li><a href="{{ "docs/admin/nodes/" | absURL }}">Nodes</a></li>
+<li><a href="{{ "docs/troubleshooting/" | absURL }}">Troubleshooting</a></li>
+<li><a href="{{ "docs/" | absURL }}">All guides</a></li></ul></div>
+<div class="col" dir="rtl"><h2>فارسی</h2><ul>
+<li><a href="{{ "fa/docs/installation/" | absURL }}">نصب و راه‌اندازی اول</a></li>
+<li><a href="{{ "fa/docs/users/" | absURL }}">کاربران</a></li>
+<li><a href="{{ "fa/docs/admin/nodes/" | absURL }}">نودها</a></li>
+<li><a href="{{ "fa/docs/troubleshooting/" | absURL }}">عیب‌یابی</a></li>
+<li><a href="{{ "fa/docs/" | absURL }}">همهٔ راهنماها</a></li></ul></div>
+</div>
+<a class="home" href="{{ "" | absURL }}">Rebecca Docs</a>
+</main>
+</body>
+</html>

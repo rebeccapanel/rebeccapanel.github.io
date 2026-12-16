@@ -6,8 +6,8 @@
 <title>{{ if $fa }}ربکا — پنل مدیریت پروکسی{{ else }}Rebecca — Proxy Panel{{ end }}</title>
 <meta name="description" content="{{ if $fa }}مستندات و راهنمای تصویری پنل ربکا{{ else }}Documentation and visual guides for the Rebecca panel{{ end }}">
 <link rel="icon" href="{{ printf "%slogo.png" $p }}">
-<link rel="preload" href="{{ printf "%sfonts/Vazirmatn-Regular.ttf" $p }}" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="{{ printf "%sfonts/Vazirmatn-Bold.ttf" $p }}" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="{{ printf "%sfonts/Vazirmatn-Regular.woff2" $p }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ printf "%sfonts/Vazirmatn-Bold.woff2" $p }}" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#141210">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ if $fa }}ربکا — پنل مدیریت پروکسی{{ else }}Rebecca — Proxy Panel{{ end }}">
@@ -15,9 +15,9 @@
 <meta property="og:image" content="https://rebeccapanel.github.io/images/landing-dashboard-dark.webp">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face{font-family:Vazirmatn;src:url({{ printf "%sfonts/Vazirmatn-Regular.ttf" $p }});font-weight:400;font-display:swap}
-@font-face{font-family:Vazirmatn;src:url({{ printf "%sfonts/Vazirmatn-Bold.ttf" $p }});font-weight:700;font-display:swap}
-@font-face{font-family:Vazirmatn;src:url({{ printf "%sfonts/Vazirmatn-ExtraBold.ttf" $p }});font-weight:800;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url({{ printf "%sfonts/Vazirmatn-Regular.woff2" $p }}) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url({{ printf "%sfonts/Vazirmatn-Bold.woff2" $p }}) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url({{ printf "%sfonts/Vazirmatn-ExtraBold.woff2" $p }}) format("woff2");font-weight:800;font-display:swap}
 :root{--accent:#9a3b26;--accent2:#c22e3d;--paper:#f3efe7;--paper2:#ece5d8;--ink:#1c1a17;--text:#3d3831;--dim:#6f675c;--line:#d8d0c2;--surface:#faf7f1;--gutter:clamp(1.25rem,4vw,3rem);--max:1400px;--ease:cubic-bezier(.16,1,.3,1)}
 html[data-theme=dark]{--accent:#e08a76;--accent2:#e05260;--paper:#141210;--paper2:#1c1916;--ink:#f0ebe3;--text:#cfc8bc;--dim:#9a9184;--line:#322d27;--surface:#1a1714}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--text);font-family:Vazirmatn,system-ui,sans-serif;line-height:1.8;overflow-x:clip}
@@ -53,7 +53,7 @@ a{color:inherit;text-decoration:none}h1,h2,h3{color:var(--ink)}::selection{backg
 .search-input-wrap input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--ink);font:inherit}
 .search-results{max-height:min(52vh,460px);overflow-y:auto;padding:.4rem}
 .search-result{display:block;padding:.6rem .75rem;border-radius:8px}.search-result:hover{background:var(--paper2)}
-.search-result strong{display:block;color:var(--ink);font-weight:600}
+.search-result strong{display:block;color:var(--ink);font-weight:600}.search-result em{font-style:normal;font-weight:400;color:var(--dim)}.search-result span{display:block;margin-top:.15rem;color:var(--dim);font-size:.85rem;line-height:1.7;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.search-empty{margin:0;padding:1rem .75rem;color:var(--dim)}
 @media(max-width:64rem){.header-nav{display:none;position:absolute;top:64px;inset-inline:0;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:.5rem var(--gutter) 1rem;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .header-nav.is-open{display:flex}.header-nav a{padding:.7rem 0;border-bottom:1px solid var(--line)}
 .hamburger{display:inline-grid}.search-trigger{min-width:0}.search-trigger>span,.search-trigger kbd{display:none}}
@@ -100,6 +100,10 @@ a{color:inherit;text-decoration:none}h1,h2,h3{color:var(--ink)}::selection{backg
 .more-grid a{padding:1.3rem 1.4rem;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line)}
 .more-grid a:hover{background:var(--surface)}
 .more-grid h3{margin:0 0 .4rem;font-size:1rem}.more-grid p{margin:0;color:var(--dim);font-size:.9rem;line-height:1.85}
+.install{max-width:56rem;margin:auto;padding:clamp(3rem,6vw,4.5rem) var(--gutter) 0}
+.install h2{font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 .6rem}.install p{margin:0 0 1.1rem;color:var(--dim)}
+.cmd{position:relative;direction:ltr;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 3.4rem 1rem 1.1rem;overflow-x:auto;font:.86rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);white-space:pre}
+.cmd button{position:absolute;top:.55rem;right:.55rem;border:1px solid var(--line);background:var(--paper);color:var(--dim);border-radius:7px;padding:.3rem .55rem;font:inherit;font-size:.75rem;cursor:pointer}.cmd button:hover{color:var(--ink);border-color:var(--accent)}
 .faq{max-width:56rem;margin:auto;padding:clamp(3.5rem,7vw,5.5rem) var(--gutter) 0}
 .faq h2{font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 1rem}
 .faq details{border-bottom:1px solid var(--line);padding:1.05rem 0}
@@ -138,7 +142,7 @@ footer{margin-top:clamp(2rem,4vw,3rem);background:var(--paper2);border-top:1px s
 <a class="icon-btn" href="https://github.com/rebeccapanel/Rebecca" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.27.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
 <button class="icon-btn" id="theme" type="button" aria-label="{{ if $fa }}پوسته{{ else }}Theme{{ end }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></button>
 </div></div></header>
-<div class="search-overlay" id="searchOverlay"><div class="search-modal"><div class="search-input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="searchInput" type="search" autocomplete="off" placeholder="{{ if $fa }}جستجو در مستندات…{{ else }}Search the docs…{{ end }}"></div><div class="search-results" id="searchResults"></div></div></div>
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="{{ if $fa }}جستجو{{ else }}Search{{ end }}"><div class="search-modal"><div class="search-input-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="searchInput" type="search" autocomplete="off" placeholder="{{ if $fa }}جستجو در مستندات…{{ else }}Search the docs…{{ end }}"></div><div class="search-results" id="searchResults"></div></div></div>
 
 
 <main>
@@ -217,12 +221,23 @@ footer{margin-top:clamp(2rem,4vw,3rem);background:var(--paper2);border-top:1px s
 </div>
 </section>
 
+<section class="install">
+<h2>{{ if $fa }}نصب با یک دستور{{ else }}Install with one command{{ end }}</h2>
+<p>{{ if $fa }}روی یک سرور لینوکس با دسترسی root اجرا کنید؛ بقیه‌اش را اسکریپت می‌پرسد. نصب داکر، گزینه‌ها و تنظیم SSL در راهنمای نصب است.{{ else }}Run it on a Linux server as root and the script asks the rest. Docker, the options and SSL are in the install guide.{{ end }}</p>
+<div class="cmd" id="installCmd">curl -sL https://raw.githubusercontent.com/rebeccapanel/Rebecca/master/scripts/rebecca/rebecca-binary.sh | sudo bash -s -- install<button type="button" id="copyInstall">{{ if $fa }}کپی{{ else }}Copy{{ end }}</button></div>
+<p style="margin-top:1rem"><a class="text-link" href="docs/installation/">{{ if $fa }}راهنمای کامل نصب ←{{ else }}The full install guide →{{ end }}</a></p>
+</section>
+
 <section class="faq">
 <h2>{{ if $fa }}سؤال‌هایی که زیاد پرسیده می‌شود{{ else }}Questions people actually ask{{ end }}</h2>
 <details><summary>{{ if $fa }}این آموزش‌ها برای نسخه‌ای است که من دارم؟{{ else }}Do these guides match my version?{{ end }}</summary><p>{{ if $fa }}عکس‌ها از خود پنل گرفته شده‌اند، نه از ماکت. اگر صفحه‌ای را باز کنید، همان چیزی را می‌بینید که اینجا می‌بینید.{{ else }}The screenshots come from the real panel, not mockups. Open a page and you will see exactly what you see here.{{ end }}</p></details>
 <details><summary>{{ if $fa }}اشتراک کاربرم تمام شود، چه می‌بیند؟{{ else }}When a subscription ends, what do they see?{{ end }}</summary><p>{{ if $fa }}به‌جای کانفیگ خراب، پیام خودتان را می‌بیند؛ برای تمام‌شده، محدود و غیرفعال هم متن جدا دارید.{{ else }}Your own message instead of a broken config, with separate texts for expired, limited and disabled.{{ end }}</p></details>
 <details><summary>{{ if $fa }}سرورم IP عمومی ندارد، باز هم می‌شود؟{{ else }}My server has no public IP. Still possible?{{ end }}</summary><p>{{ if $fa }}بله. نود معکوس خودش به پنل زنگ می‌زند؛ نه IP عمومی می‌خواهد، نه پورت باز.{{ else }}Yes. A reverse node calls the panel itself; no public IP, no open port needed.{{ end }}</p></details>
 <details><summary>{{ if $fa }}دو تا ربات روی یک دامنه جا می‌شود؟{{ else }}Do two bots fit on one domain?{{ end }}</summary><p>{{ if $fa }}بله، هر ربات مسیر خودش را دارد و کاری به کار بقیه ندارد.{{ else }}Yes. Each bot gets its own path and minds its own business.{{ end }}</p></details>
+<details><summary>{{ if $fa }}حتماً دامنه لازم است؟{{ else }}Do I need a domain?{{ end }}</summary><p>{{ if $fa }}برای استفادهٔ عادی بله؛ داشبورد با آی‌پی باز نمی‌شود و به دامنه و گواهی SSL نیاز دارد. برای آزمایش می‌توانید یک تونل SSH بزنید.{{ else }}For normal use, yes. The dashboard does not open by IP address and needs a domain with an SSL certificate. For a quick test you can use an SSH tunnel.{{ end }}</p></details>
+<details><summary>{{ if $fa }}باینری نصب کنم یا داکر؟{{ else }}Binary or Docker?{{ end }}</summary><p>{{ if $fa }}باینری پیشنهاد می‌شود. دکمه‌های به‌روزرسانی و راه‌اندازی مجدد داخل پنل فقط روی نصب باینری کار می‌کنند؛ در داکر از دستور rebecca استفاده می‌کنید.{{ else }}Binary is the recommended one. The update and restart buttons inside the panel only work on binary installs; with Docker you use the rebecca command.{{ end }}</p></details>
+<details><summary>{{ if $fa }}بکاپ بگیرم و به سرور دیگر ببرم؟{{ else }}Can I back up and move to another server?{{ end }}</summary><p>{{ if $fa }}بله. بکاپ یک فایل rbbackup است که بین SQLite، MySQL و MariaDB قابل بازیابی است و می‌تواند خودکار به تلگرام برود.{{ else }}Yes. A backup is one rbbackup file that restores across SQLite, MySQL and MariaDB, and it can be sent to Telegram on a schedule.{{ end }}</p></details>
+<details><summary>{{ if $fa }}ریسلر هم در نسخهٔ رایگان هست؟{{ else }}Are resellers in the free version?{{ end }}</summary><p>{{ if $fa }}نه. ریسلرها فقط در Rebecca Premium هستند و به کلید لایسنس فعال نیاز دارند؛ بقیهٔ پنل رایگان و متن‌باز است.{{ else }}No. Resellers are available only in Rebecca Premium and need an active license key; the rest of the panel is free and open source.{{ end }}</p></details>
 </section>
 
 <section class="cta">
@@ -260,13 +275,24 @@ footer{margin-top:clamp(2rem,4vw,3rem);background:var(--paper2);border-top:1px s
 <script>const swapShots=()=>{const t=document.documentElement.dataset.theme;document.querySelectorAll('img[data-shot]').forEach(i=>{i.src=i.src.replace(/-(light|dark)\.webp/,'-'+t+'.webp')})};swapShots();
 document.getElementById('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('color-theme',t);swapShots()};
 const sh=document.querySelector(".site-header"),onScroll=()=>sh.classList.toggle("is-scrolled",scrollY>8);onScroll();addEventListener("scroll",onScroll,{passive:true});
+const ci=document.getElementById('copyInstall');if(ci)ci.onclick=async()=>{const t=document.getElementById('installCmd').firstChild.textContent;try{await navigator.clipboard.writeText(t);ci.textContent={{ if $fa }}'کپی شد'{{ else }}'Copied'{{ end }}}catch(e){ci.textContent='Ctrl+C'}setTimeout(()=>ci.textContent={{ if $fa }}'کپی'{{ else }}'Copy'{{ end }},1800)};
 const hb=document.getElementById('hamburger'),hn=document.getElementById('headerNav');
 hb.onclick=()=>{const o=hn.classList.toggle('is-open');hb.setAttribute('aria-expanded',o)};
 hn.querySelectorAll('a').forEach(a=>a.onclick=()=>hn.classList.remove('is-open'));</script>
 <script>const RB_PAGES=[{{ range .Site.RegularPages }}{{ if .Title }}{t:{{ .Title | jsonify }},u:{{ $u := strings.TrimPrefix "/" .RelPermalink }}{{ if eq $.Lang "fa" }}{{ $u = strings.TrimPrefix "fa/" $u }}{{ end }}{{ $u | jsonify }}},{{ end }}{{ end }}];
 const ov=document.getElementById('searchOverlay'),si=document.getElementById('searchInput'),sr=document.getElementById('searchResults');
-function openSearch(){ov.classList.add('is-open');si.value='';render('');setTimeout(()=>si.focus(),30)}
-function render(q){const hits=RB_PAGES.filter(p=>p.t.toLowerCase().includes(q.toLowerCase())).slice(0,12);sr.innerHTML=hits.map(p=>'<a class="search-result" href="'+p.u+'"><strong>'+p.t+'</strong></a>').join('')}
+function openSearch(){ov.classList.add('is-open');si.value='';render('');loadIdx();setTimeout(()=>si.focus(),30)}
+const IDX_URL="{{ printf "%s%s.search-data.json" $p .Lang }}",NORES="{{ if $fa }}نتیجه‌ای پیدا نشد{{ else }}No results{{ end }}";
+let RB_IDX=null,RB_LOAD=null;
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function loadIdx(){if(!RB_LOAD)RB_LOAD=fetch(IDX_URL).then(r=>r.json()).then(j=>{RB_IDX=[];for(const k in j){const pg=j[k],u=k.replace(/^\//,"").replace(/^fa\//,"");for(const h in pg.data){const i=h.indexOf("#");RB_IDX.push({u:u+(i>0?"#"+h.slice(0,i):""),t:pg.title,h:i>=0?h.slice(i+1):"",c:pg.data[h]})}}render(si.value)}).catch(()=>{RB_LOAD=null})}
+function snip(c,w){const i=c.toLowerCase().indexOf(w);if(i<0)return c.slice(0,110);const a=Math.max(0,i-40);return(a?"…":"")+c.slice(a,a+120)+"…"}
+function render(q){q=q.trim().toLowerCase();if(!q){sr.innerHTML="";return}
+const words=q.split(/\s+/),pool=RB_IDX||RB_PAGES.map(p=>({u:p.u,t:p.t,h:"",c:""})),scored=[];
+for(const e of pool){const T=e.t.toLowerCase(),H=e.h.toLowerCase(),C=e.c.toLowerCase();let sc=0,ok=true;for(const w of words){let x=0;if(T.includes(w))x+=e.h?2:6;if(H.includes(w))x+=4;if(C.includes(w))x+=1;if(!x){ok=false;break}sc+=x}if(ok)scored.push([sc,e])}
+scored.sort((a,b)=>b[0]-a[0]);const seen=new Set(),hits=[];
+for(const[,e]of scored){const k=e.u.split("#")[0];if(seen.has(k))continue;seen.add(k);hits.push(e);if(hits.length>=12)break}
+sr.innerHTML=hits.length?hits.map(e=>'<a class="search-result" href="'+e.u+'"><strong>'+esc(e.t)+(e.h?" <em>› "+esc(e.h)+"</em>":"")+"</strong>"+(e.c?"<span>"+esc(snip(e.c,words[0]))+"</span>":"")+"</a>").join(""):'<p class="search-empty">'+NORES+"</p>"}
 document.getElementById('searchTrigger').onclick=openSearch;
 si.oninput=()=>render(si.value);
 ov.onclick=e=>{if(e.target===ov)ov.classList.remove('is-open')};
