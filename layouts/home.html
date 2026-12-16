@@ -141,6 +141,27 @@ footer{border-top:1px solid var(--border);background:var(--bg-subtle)}
 .route-dots{display:inline-flex;gap:.45rem}.route-dots i{width:8px;height:8px;border-radius:50%;border:2px solid var(--c);display:block}
 @media(max-width:56rem){.row{grid-template-columns:1fr}.row.rev .row-text{order:0}.footer-inner{grid-template-columns:1fr 1fr}.route-exits{grid-template-columns:repeat(2,1fr);gap:1.4rem 1rem}.route-line{border-top:0}.route-exit{border-top:2px dashed #5c2a30;padding-top:1rem}.route-exit::before{top:-7px}.tilt-grid{width:320%;grid-template-columns:repeat(2,1fr)}}
 @media(max-width:34rem){.footer-inner{grid-template-columns:1fr}.tilt-bg::after{background:radial-gradient(90% 46% at 50% 34%,rgba(10,11,14,.94) 30%,rgba(10,11,14,.62) 72%,transparent 100%),linear-gradient(to bottom,rgba(10,11,14,.8),transparent 24%,transparent 68%,#0a0b0e)}}
+
+/* polish pass */
+html{scroll-behavior:smooth}
+::selection{background:#c22e3d;color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.hero h1{text-wrap:balance;letter-spacing:-.01em}
+.hero-sub{text-wrap:pretty}
+.btn{box-shadow:0 10px 30px rgba(194,46,61,.28)}
+.btn-ghost{box-shadow:none}
+.hero-actions .btn{padding:.8rem 1.7rem}
+.tilt-front{max-width:64rem}
+.tilt-front img{border-radius:1rem 1rem 0 0}
+a.path-card,.card{transition:border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+a.path-card:hover,.card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.12)}
+.row-shot img{border-radius:14px}
+.lp-head h2,.row-text h2,.cta h2{text-wrap:balance}
+.stats b{letter-spacing:-.02em}
+.chips span{transition:border-color .18s var(--ease),color .18s var(--ease)}
+.chips span:hover{border-color:var(--accent);color:var(--accent-text)}
+.faq summary{padding:.2rem 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.path-card:hover,.card:hover{transform:none}}
 </style>
 <script>document.documentElement.dataset.theme=localStorage.getItem('color-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 </head>
@@ -166,10 +187,10 @@ footer{border-top:1px solid var(--border);background:var(--bg-subtle)}
 <img src="{{ printf "%sfigs/%s-inbounds-0.webp" $p .Lang }}" alt="" loading="eager">
 <img src="{{ printf "%sfigs/%s-nodes-0.webp" $p .Lang }}" alt="" loading="eager">
 <img src="{{ printf "%sfigs/%s-create-user-0.webp" $p .Lang }}" alt="" loading="eager">
-<img src="{{ printf "%sfigs/%s-dashboard-0.webp" $p .Lang }}" alt="" loading="eager">
+<img src="{{ printf "%simages/dashboard-normal.webp" $p }}" alt="" loading="eager">
 <img src="{{ printf "%sfigs/%s-hosts-0.webp" $p .Lang }}" alt="" loading="eager">
 <img src="{{ printf "%sfigs/%s-admins-0.webp" $p .Lang }}" alt="" loading="eager">
-<img src="{{ printf "%sfigs/%s-dashboard-0.webp" $p .Lang }}" alt="" loading="eager">
+<img src="{{ printf "%simages/dashboard-normal.webp" $p }}" alt="" loading="eager">
 <img src="{{ printf "%sfigs/%s-inbounds-0.webp" $p .Lang }}" alt="" loading="eager">
 <img src="{{ printf "%sfigs/%s-nodes-0.webp" $p .Lang }}" alt="" loading="eager">
 </div></div>
@@ -183,7 +204,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-subtle)}
 </div>
 <p class="hero-note">{{ if $fa }}مستندات رسمی · <b>۴۳ موضوع</b> · <b>۲۳۴ شکل تصویری</b> حاشیه‌نویسی‌شده{{ else }}Official docs · <b>43 topics</b> · <b>234 annotated figures</b>{{ end }}</p>
 </div>
-<div class="tilt-front"><img src="{{ printf "%sfigs/%s-dashboard-0.webp" $p .Lang }}" alt="Rebecca dashboard" loading="eager"></div>
+<div class="tilt-front"><img src="{{ printf "%simages/dashboard-normal.webp" $p }}" alt="Rebecca dashboard" loading="eager"></div>
 </div>
 <div class="route-strip">
 <div class="route-line"></div>
