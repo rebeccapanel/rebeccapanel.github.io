@@ -286,6 +286,11 @@ html.dark .rb-footer-brand strong {
 	gap: 0.75rem;
 	counter-reset: none;
 }
+@media (min-width: 64rem) {
+	.content ol.rb-flow {
+		grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+	}
+}
 .content ol.rb-flow > li {
 	position: relative;
 	display: flex;
@@ -477,5 +482,163 @@ html.dark .content ol.rb-flow li > span:last-child {
 	}
 	.content .rb-table-wrap td:empty {
 		display: none;
+	}
+}
+
+/* Docs header: wordmark tag and section tabs */
+.rb-logo-tag {
+	margin-inline-start: 0.15rem;
+	padding: 0.05rem 0.45rem;
+	border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+	border-radius: 999px;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--hdr-dim);
+}
+.rb-site-header {
+	border-bottom-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+.rb-header-nav {
+	align-self: stretch;
+	gap: 1.4rem;
+}
+.rb-header-nav a {
+	display: inline-flex;
+	align-items: center;
+	height: 100%;
+	border-bottom: 2px solid transparent;
+	padding-top: 2px;
+}
+.rb-header-nav a[aria-current="true"] {
+	color: inherit;
+	border-bottom-color: hsl(var(--primary-hue) var(--primary-saturation) 50%);
+}
+
+/* Docs sidebar: grouped navigation */
+.rb-nav {
+	display: flex;
+	flex-direction: column;
+	gap: 1.4rem;
+	font-size: 0.875rem;
+}
+.rb-nav-title {
+	margin: 0 0 0.4rem;
+	padding-inline: 0.5rem;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: rgb(115 115 125);
+}
+html.dark .rb-nav-title {
+	color: rgb(150 150 160);
+}
+.rb-nav ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.1rem;
+}
+.rb-nav a {
+	display: block;
+	padding: 0.38rem 0.5rem;
+	border-radius: 6px;
+	color: rgb(82 82 91);
+	line-height: 1.55;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+html.dark .rb-nav a {
+	color: rgb(170 170 180);
+}
+.rb-nav a:hover {
+	background: rgb(0 0 0 / 0.05);
+	color: rgb(23 23 23);
+}
+html.dark .rb-nav a:hover {
+	background: rgb(255 255 255 / 0.07);
+	color: rgb(245 245 245);
+}
+.rb-nav a[aria-current="page"] {
+	background: hsl(var(--primary-hue) var(--primary-saturation) 50% / 0.12);
+	color: hsl(var(--primary-hue) var(--primary-saturation) 38%);
+	font-weight: 600;
+}
+html.dark .rb-nav a[aria-current="page"] {
+	color: hsl(var(--primary-hue) var(--primary-saturation) 72%);
+}
+.rb-nav-section details > summary {
+	display: block;
+	list-style: none;
+	cursor: pointer;
+	position: relative;
+}
+.rb-nav-section details > summary::-webkit-details-marker {
+	display: none;
+}
+.rb-nav-section details > summary::after {
+	content: "";
+	position: absolute;
+	inset-inline-end: 0.6rem;
+	top: 50%;
+	width: 0.45rem;
+	height: 0.45rem;
+	border-inline-end: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
+	transform: translateY(-70%) rotate(45deg);
+	opacity: 0.55;
+	pointer-events: none;
+}
+.rb-nav-section details[open] > summary::after {
+	transform: translateY(-30%) rotate(225deg);
+}
+.rb-nav-section details > summary a {
+	padding-inline-end: 1.6rem;
+}
+.rb-nav-section details > ul {
+	margin-inline-start: 0.85rem;
+	padding-inline-start: 0.5rem;
+	border-inline-start: 1px solid rgb(0 0 0 / 0.1);
+}
+html.dark .rb-nav-section details > ul {
+	border-inline-start-color: rgb(255 255 255 / 0.12);
+}
+
+/* Page lead and reading comfort */
+.rb-lead {
+	margin: 0 0 1.75rem;
+	font-size: 1.125rem;
+	line-height: 1.75;
+	color: rgb(100 100 110);
+}
+html.dark .rb-lead {
+	color: rgb(165 165 175);
+}
+.content > p,
+.content li {
+	line-height: 1.85;
+}
+.content h2 {
+	margin-top: 2.6rem;
+}
+.content h3 {
+	margin-top: 1.9rem;
+}
+.content > p > strong:first-child {
+	color: inherit;
+}
+
+.rb-sidebar {
+	background: var(--hx-color-white);
+}
+html.dark .rb-sidebar {
+	background: var(--hx-color-dark);
+}
+@media (min-width: 48rem) {
+	.rb-sidebar {
+		background: transparent;
 	}
 }

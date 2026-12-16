@@ -1,0 +1,55 @@
+{{- $context := .context -}}
+{{- $cur := $context.RelPermalink -}}
+{{- $disableSidebar := .disableSidebar | default false -}}
+{{- if .context.Params.sidebar.hide -}}{{- $disableSidebar = true -}}{{- end -}}
+{{- $sidebarClass := "hx:md:sticky" -}}
+{{- if $disableSidebar -}}{{- $sidebarClass = "hx:md:hidden" -}}{{- end -}}
+
+<aside class="hextra-sidebar-container rb-sidebar hx:flex hx:flex-col hx:print:hidden hx:md:top-16 hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] {{ $sidebarClass }}">
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--navbar-height)-var(--menu-height))]">
+    <nav class="rb-nav" aria-label="{{ i18n "nav_docs" }}">
+      {{- range site.Data.docsnav.groups }}
+      <div class="rb-nav-group">
+        <p class="rb-nav-title">{{ i18n (printf "nav_%s" .id) }}</p>
+        <ul>
+          {{- range .pages }}
+            {{- $page := site.GetPage (strings.TrimSuffix "/" .path) -}}
+            {{- if $page }}
+              {{- $href := $page.RelPermalink -}}
+              {{- $active := eq $cur $href -}}
+              {{- if .section }}
+                {{- $open := strings.HasPrefix $cur $href -}}
+                <li class="rb-nav-section">
+                  <details{{ if $open }} open{{ end }}>
+                    <summary><a href="{{ $href }}"{{ if $active }} aria-current="page"{{ end }}>{{ $page.LinkTitle }}</a></summary>
+                    <ul>
+                      {{- range $page.Pages.ByWeight }}
+                        {{- if ne .Params.sidebar.exclude true }}
+                        <li><a href="{{ .RelPermalink }}"{{ if eq $cur .RelPermalink }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+                        {{- end }}
+                      {{- end }}
+                    </ul>
+                  </details>
+                </li>
+              {{- else }}
+                <li><a href="{{ $href }}"{{ if $active }} aria-current="page"{{ end }}>{{ if eq .path "/docs/" }}{{ i18n "nav_overview" }}{{ else }}{{ $page.LinkTitle }}{{ end }}</a></li>
+              {{- end }}
+            {{- end }}
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </nav>
+  </div>
+  {{ $displayThemeToggle := (site.Params.theme.displayToggle | default true) -}}
+  {{ if or hugo.IsMultilingual $displayThemeToggle }}
+    <div class="hx:md:hidden {{ with hugo.IsMultilingual }}hx:justify-end{{ end }} hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:flex hx:items-center hx:gap-2 hx:border-t hx:border-gray-200 hx:dark:border-neutral-800">
+      {{- with hugo.IsMultilingual -}}
+        {{- partial "language-switch" (dict "context" $context "grow" true) -}}
+        {{- with $displayThemeToggle }}{{ partial "theme-toggle" (dict "hideLabel" true "location" "bottom-right") }}{{ end -}}
+      {{- else -}}
+        {{- with $displayThemeToggle -}}<div class="hx:flex hx:grow hx:flex-col">{{ partial "theme-toggle" }}</div>{{- end -}}
+      {{- end -}}
+    </div>
+  {{- end -}}
+</aside>

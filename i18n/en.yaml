@@ -7,3 +7,10 @@ edition_premium: Premium
 edition_free: Free
 edition_premium_hint: Available only in Rebecca Premium with an active license
 edition_free_hint: Available only in the free (open-source) version
+
+nav_start: Get Started
+nav_guides: Guides
+nav_reference: Reference
+nav_help: Help
+nav_docs: Docs
+nav_overview: Overview

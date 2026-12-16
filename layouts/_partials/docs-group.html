@@ -1,0 +1,15 @@
+{{- /* Returns the id of the docs group (start, guides, reference, help) the page belongs to. */ -}}
+{{- $cur := .RelPermalink -}}
+{{- $found := "" -}}
+{{- range site.Data.docsnav.groups -}}
+  {{- $gid := .id -}}
+  {{- range .pages -}}
+    {{- $p := relLangURL (strings.TrimPrefix "/" .path) -}}
+    {{- if .section -}}
+      {{- if strings.HasPrefix $cur $p }}{{ $found = $gid }}{{ end -}}
+    {{- else -}}
+      {{- if eq $cur $p }}{{ $found = $gid }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $found -}}

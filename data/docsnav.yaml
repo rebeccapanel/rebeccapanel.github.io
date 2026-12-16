@@ -1,0 +1,26 @@
+groups:
+  - id: start
+    pages:
+      - path: /docs/
+      - path: /docs/installation/
+      - path: /docs/quick-start/
+      - path: /docs/dashboard/
+  - id: guides
+    pages:
+      - path: /docs/users/
+        section: true
+      - path: /docs/account/
+        section: true
+      - path: /docs/settings/
+      - path: /docs/admin/
+        section: true
+  - id: reference
+    pages:
+      - path: /docs/reference/
+        section: true
+  - id: help
+    pages:
+      - path: /docs/troubleshooting/
+      - path: /docs/backup-restore/
+      - path: /docs/security/
+      - path: /docs/contributing/

@@ -31,6 +31,7 @@ hugo server
 | `content/` | Landing page text and the guides, as `.en.md` and `.fa.md` pairs |
 | `layouts/` | Landing page, navbar, table and screenshot templates |
 | `i18n/` | UI strings for English and Persian |
+| `data/docsnav.yaml` | The grouped sidebar and the header tabs of the docs |
 | `assets/` | Custom CSS and JavaScript, plus the clean panel screenshots |
 | `static/` | Logo, fonts, annotated figures and landing images |
 | `hugo.yaml` | Site configuration |

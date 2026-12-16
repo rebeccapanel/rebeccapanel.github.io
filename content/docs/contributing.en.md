@@ -40,7 +40,7 @@ description: "One sentence that says what the reader will be able to do."
 ---
 ```
 
-`weight` sets the order in the sidebar (smaller comes first). Use the same `weight` in both languages.
+`weight` sets the order inside a section (smaller comes first). Use the same `weight` in both languages. Pages inside the Users, Account, Administration and Reference sections show up in the sidebar by themselves. A new top-level page needs one more line in `data/docsnav.yaml`, which decides the sidebar groups (Get Started, Guides, Reference, Help).
 
 3. Write the guide in steps. Say what to click, what the reader will see, and what to do when it does not work. Link to related pages with relative links such as `../nodes/`, and check each link in the preview.
 4. Start with the task, not with a feature tour: "Add a user" rather than "About users".

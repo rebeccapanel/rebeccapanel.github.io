@@ -7,12 +7,14 @@
     </button>
     <a class="rb-header-logo" href="{{ $home }}">
       <img src="{{ "logo.png" | relURL }}" alt="" width="28" height="28">
-      <span class="rb-logo-text">{{ if $fa }}ربکا{{ else }}Rebecca{{ end }}</span>
+      <span class="rb-logo-text">{{ if $fa }}ربکا{{ else }}Rebecca{{ end }}</span><span class="rb-logo-tag">{{ i18n "nav_docs" }}</span>
     </a>
     <nav class="rb-header-nav" aria-label="primary">
-      <a href="{{ "docs/" | relLangURL }}">{{ if $fa }}شروع کار{{ else }}Get started{{ end }}</a>
-      <a href="{{ "docs/users/" | relLangURL }}">{{ if $fa }}راهنماها{{ else }}Guides{{ end }}</a>
-      <a href="{{ "docs/reference/" | relLangURL }}">{{ if $fa }}مرجع{{ else }}Reference{{ end }}</a>
+      {{- $grp := partial "docs-group.html" . }}
+      <a href="{{ "docs/" | relLangURL }}"{{ if eq $grp "start" }} aria-current="true"{{ end }}>{{ i18n "nav_start" }}</a>
+      <a href="{{ "docs/users/" | relLangURL }}"{{ if eq $grp "guides" }} aria-current="true"{{ end }}>{{ i18n "nav_guides" }}</a>
+      <a href="{{ "docs/reference/" | relLangURL }}"{{ if eq $grp "reference" }} aria-current="true"{{ end }}>{{ i18n "nav_reference" }}</a>
+      <a href="{{ "docs/troubleshooting/" | relLangURL }}"{{ if eq $grp "help" }} aria-current="true"{{ end }}>{{ i18n "nav_help" }}</a>
       <a href="https://github.com/rebeccapanel/Rebecca/releases">{{ if $fa }}دانلود{{ else }}Downloads{{ end }}</a>
     </nav>
     <div class="rb-header-right">
