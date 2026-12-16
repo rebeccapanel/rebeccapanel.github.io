@@ -195,131 +195,131 @@ a.path-card:hover,.card:hover{transform:translateY(-3px);box-shadow:0 16px 40px 
 <img src="{{ printf "%sfigs/%s-nodes-0.webp" $p .Lang }}" alt="" loading="eager">
 </div></div>
 <div class="hero-inner"><div class="hero-copy">
-<span class="hero-eyebrow">{{ if $fa }}پنل مدیریت پروکسی · فارسی و انگلیسی{{ else }}Proxy management panel · English &amp; فارسی{{ end }}</span>
-<h1>{{ if $fa }}همه کاربران و سرورها، <em>از یک پنل</em>.{{ else }}Every user and server, <em>from one panel</em>.{{ end }}</h1>
-<p class="hero-sub">{{ if $fa }}ربکا پنل مدیریت پروکسی است: کاربر و اشتراک بسازید، اینباند و هاست تعریف کنید، نود اضافه کنید و روی همان دامنه ربات و سایت بالا بیاورید. این مستندات هر بخش را قدم‌به‌قدم با اسکرین‌شات واقعی پنل و توضیح شماره‌دار آموزش می‌دهد.{{ else }}Rebecca is a proxy management panel: create users and subscriptions, define inbounds and hosts, add nodes, and run bots and sites on the same domain. These docs teach every section step by step with real panel screenshots and numbered explanations.{{ end }}</p>
+<span class="hero-eyebrow">{{ if $fa }}پنل ربکا{{ else }}The Rebecca panel{{ end }}</span>
+<h1>{{ if $fa }}تمام پروتکل‌ها، <em>در یک پنل</em>{{ else }}Every protocol. <em>One panel.</em>{{ end }}</h1>
+<p class="hero-sub">{{ if $fa }}دیگر برای هر پروتکل یک پنل جدا لازم نیست. ربکا همه‌شان را کنار هم می‌نشاند: کاربر بسازید، سرور اضافه کنید، لینک اشتراک را تحویل دهید هنوز تمام نشده را به پنل بسپارید. اینجا هم هر بخش را با عکس واقعی خود پنل، قدم‌به‌قدم یاد می‌گیرید.{{ else }}No more juggling a separate panel for every protocol. Rebecca keeps them all in one place: add your users, attach your servers, hand over a subscription link, and let the panel do the rest. Here you will learn each part step by step, on real screenshots of the panel itself.{{ end }}</p>
 <div class="hero-actions">
-<a class="btn btn-primary" href="docs/">{{ if $fa }}شروع خواندن مستندات{{ else }}Start reading the docs{{ end }} ←</a>
+<a class="btn btn-primary" href="docs/">{{ if $fa }}شروع کنید{{ else }}Get started{{ end }} ←</a>
 <a class="btn btn-ghost" href="https://github.com/rebeccapanel/Rebecca">GitHub</a>
 </div>
-<p class="hero-note">{{ if $fa }}مستندات رسمی · <b>۴۳ موضوع</b> · <b>۲۳۴ شکل تصویری</b> حاشیه‌نویسی‌شده{{ else }}Official docs · <b>43 topics</b> · <b>234 annotated figures</b>{{ end }}</p>
+<p class="hero-note">{{ if $fa }}مستندات رسمی ربکا · آموزش تصویری، قدم‌به‌قدم{{ else }}Official Rebecca docs · visual guides, step by step{{ end }}</p>
 </div>
 <div class="tilt-front"><img src="{{ printf "%simages/dashboard-normal.webp" $p }}" alt="Rebecca dashboard" loading="eager"></div>
 </div>
 <div class="route-strip">
 <div class="route-line"></div>
 <div class="route-exits">
-<div class="route-exit"><b>{{ if $fa }}کاربر{{ else }}Users{{ end }}</b><span>{{ if $fa }}ساخت، تمدید و اشتراک{{ else }}create, renew, subscribe{{ end }}</span></div>
-<div class="route-exit"><b>{{ if $fa }}اینباند{{ else }}Inbounds{{ end }}</b><span>{{ if $fa }}۲۳ پروتکل، همه ترنسپورت‌ها{{ else }}23 protocols, every transport{{ end }}</span></div>
-<div class="route-exit"><b>{{ if $fa }}نود{{ else }}Nodes{{ end }}</b><span>{{ if $fa }}معمولی و معکوس، چند سرور{{ else }}normal and reverse, many servers{{ end }}</span></div>
-<div class="route-exit"><b>{{ if $fa }}هاست{{ else }}Hosts{{ end }}</b><span>{{ if $fa }}چرخش آدرس و SNI{{ else }}address and SNI rotation{{ end }}</span></div>
-<div class="route-exit"><b>{{ if $fa }}اپ خارجی{{ else }}External apps{{ end }}</b><span>{{ if $fa }}ربات و سایت روی همان دامنه{{ else }}bots and sites on the same domain{{ end }}</span></div>
+<div class="route-exit"><b>{{ if $fa }}کاربر{{ else }}Users{{ end }}</b><span>{{ if $fa }}بسازید، تمدید کنید، لینک بدهید{{ else }}create, renew, hand over the link{{ end }}</span></div>
+<div class="route-exit"><b>{{ if $fa }}اینباند{{ else }}Inbounds{{ end }}</b><span>{{ if $fa }}هر پروتکلی که لازم دارید{{ else }}whichever protocol you need{{ end }}</span></div>
+<div class="route-exit"><b>{{ if $fa }}نود{{ else }}Nodes{{ end }}</b><span>{{ if $fa }}سرورهایتان را به هم وصل کنید{{ else }}tie your servers together{{ end }}</span></div>
+<div class="route-exit"><b>{{ if $fa }}هاست{{ else }}Hosts{{ end }}</b><span>{{ if $fa }}آدرس‌ها خودشان می‌چرخند{{ else }}addresses rotate on their own{{ end }}</span></div>
+<div class="route-exit"><b>{{ if $fa }}اپ خارجی{{ else }}External apps{{ end }}</b><span>{{ if $fa }}ربات و سایت، کنار پنل{{ else }}bots and sites, next to the panel{{ end }}</span></div>
 </div></div>
 </section>
 
 <section class="paths">
-<div class="lp-head"><span class="eyebrow">{{ if $fa }}از اینجا شروع کنید{{ else }}Start here{{ end }}</span>
-<h2>{{ if $fa }}مسیری را انتخاب کنید که شبیه شماست{{ else }}Pick the path that sounds like you{{ end }}</h2>
-<p>{{ if $fa }}هر راهنما قدم‌به‌قدم نوشته شده؛ با مثال و راهی برای اینکه مطمئن شوید درست انجام شده است.{{ else }}Every guide is written as steps you can follow in order, with an example and a way to check it worked.{{ end }}</p></div>
+<div class="lp-head"><span class="eyebrow">{{ if $fa }}نمی‌دانید از کجا؟{{ else }}Not sure where to begin?{{ end }}</span>
+<h2>{{ if $fa }}از همان جایی شروع کنید که هستید{{ else }}Start from where you actually are{{ end }}</h2>
+<p>{{ if $fa }}لازم نیست کل مستندات را بخوانید. کاری را که همین حالا دارید انتخاب کنید؛ راهنمایش شما را تا آخر می‌برد و می‌گوید از کجا بفهمید درست انجام شده.{{ else }}You do not need to read the whole manual. Pick the job in front of you; its guide walks you through it and shows you how to tell it worked.{{ end }}</p></div>
 <div class="paths-grid">
-<a class="path-card" href="docs/users/"><span class="path-step">01 · {{ if $fa }}تازه‌کار{{ else }}NEW HERE{{ end }}</span><h3>{{ if $fa }}فقط می‌خواهم کاربر بسازم{{ else }}I just want to add users{{ end }}</h3><p>{{ if $fa }}ساخت کاربر، تعیین حجم و زمان، لینک اشتراک و تمدید. چند دقیقه بیشتر طول نمی‌کشد.{{ else }}Create a user, set traffic and expiry, hand over the subscription link, renew later. A few minutes.{{ end }}</p><div class="path-links">{{ if $fa }}راهنمای کاربران ←{{ else }}Users guide →{{ end }}</div></a>
-<a class="path-card" href="docs/admin/inbounds/"><span class="path-step">02 · {{ if $fa }}روزمره{{ else }}EVERYDAY{{ end }}</span><h3>{{ if $fa }}می‌خواهم اینباند و هاست بچینم{{ else }}I want inbounds and hosts my way{{ end }}</h3><p>{{ if $fa }}پروتکل و ترنسپورت، REALITY، هاست‌های چرخشی و MyHosts برای هر ادمین.{{ else }}Protocols and transports, REALITY, rotating hosts and per-admin MyHosts.{{ end }}</p><div class="path-links">{{ if $fa }}اینباند و هاست ←{{ else }}Inbounds &amp; hosts →{{ end }}</div></a>
-<a class="path-card" href="docs/admin/nodes/"><span class="path-step">03 · {{ if $fa }}زیرساخت{{ else }}INFRASTRUCTURE{{ end }}</span><h3>{{ if $fa }}چند سرور دارم{{ else }}I run several servers{{ end }}</h3><p>{{ if $fa }}نود معمولی و معکوس، HAProxy، گواهی SSL و مانیتورینگ زنده همه نودها.{{ else }}Normal and reverse nodes, HAProxy, SSL certificates and live monitoring.{{ end }}</p><div class="path-links">{{ if $fa }}نود و زیرساخت ←{{ else }}Nodes &amp; infrastructure →{{ end }}</div></a>
-<a class="path-card" href="docs/admin/admins/"><span class="path-step">04 · {{ if $fa }}فروشنده{{ else }}SELLERS{{ end }}</span><h3>{{ if $fa }}ادمین و ریسلر دارم{{ else }}I have admins and resellers{{ end }}</h3><p>{{ if $fa }}نقش‌ها و ۴۵ مجوز، کیف پول، ریسلر و محدودیت‌های هر ادمین.{{ else }}Roles and 45 permissions, wallet, resellers and per-admin limits.{{ end }}</p><div class="path-links">{{ if $fa }}ادمین و دسترسی ←{{ else }}Admins &amp; access →{{ end }}</div></a>
+<a class="path-card" href="docs/users/"><span class="path-step">01 · {{ if $fa }}تازه‌کار{{ else }}NEW HERE{{ end }}</span><h3>{{ if $fa }}تازه نصب کردم، کاربر می‌خواهم{{ else }}Just installed it, need users{{ end }}</h3><p>{{ if $fa }}اولین کاربرتان را بسازید، حجم و زمان بدهید و لینک اشتراک را بفرستید. همین.{{ else }}Create your first user, set traffic and expiry, send the subscription link. That is it.{{ end }}</p><div class="path-links">{{ if $fa }}راهنمای کاربران ←{{ else }}Users guide →{{ end }}</div></a>
+<a class="path-card" href="docs/admin/inbounds/"><span class="path-step">02 · {{ if $fa }}روزمره{{ else }}EVERYDAY{{ end }}</span><h3>{{ if $fa }}اینباند و هاست را خودم می‌چینم{{ else }}I will arrange inbounds and hosts myself{{ end }}</h3><p>{{ if $fa }}پروتکل را انتخاب کنید، REALITY را روشن کنید و هاست‌ها را طوری بچینید که یک دامنه سوخته، کارتان را نخواباند.{{ else }}Pick your protocols, switch on REALITY, and arrange hosts so one burned domain does not ruin your day.{{ end }}</p><div class="path-links">{{ if $fa }}اینباند و هاست ←{{ else }}Inbounds &amp; hosts →{{ end }}</div></a>
+<a class="path-card" href="docs/admin/nodes/"><span class="path-step">03 · {{ if $fa }}زیرساخت{{ else }}INFRASTRUCTURE{{ end }}</span><h3>{{ if $fa }}چند تا سرور دارم{{ else }}I have a few servers{{ end }}</h3><p>{{ if $fa }}همه سرورها را به یک پنل وصل کنید؛ حتی آن‌هایی که پشت NAT قایم شده‌اند.{{ else }}Connect every server to one panel, even the ones hiding behind NAT.{{ end }}</p><div class="path-links">{{ if $fa }}نود و زیرساخت ←{{ else }}Nodes &amp; infrastructure →{{ end }}</div></a>
+<a class="path-card" href="docs/admin/admins/"><span class="path-step">04 · {{ if $fa }}فروشنده{{ else }}SELLERS{{ end }}</span><h3>{{ if $fa }}تیم دارم، فروش هم دارم{{ else }}I have a team, and I sell{{ end }}</h3><p>{{ if $fa }}برای هر ادمین دقیقاً همان دسترسی را باز کنید که لازم دارد، نه یک ذره بیشتر.{{ else }}Give each admin exactly the access they need. Not a bit more.{{ end }}</p><div class="path-links">{{ if $fa }}ادمین و دسترسی ←{{ else }}Admins &amp; access →{{ end }}</div></a>
 </div>
 </section>
 
 <section class="stats">
-<div><b>{{ if $fa }}۴۳{{ else }}43{{ end }}</b><span>{{ if $fa }}موضوع آموزشی{{ else }}topics, field by field{{ end }}</span></div>
-<div><b>{{ if $fa }}۲۳{{ else }}23{{ end }}</b><span>{{ if $fa }}پروتکل اینباند{{ else }}inbound protocols{{ end }}</span></div>
-<div><b>{{ if $fa }}۴۵{{ else }}45{{ end }}</b><span>{{ if $fa }}مجوز ادمین{{ else }}admin permissions{{ end }}</span></div>
-<div><b>{{ if $fa }}۲{{ else }}2{{ end }}</b><span>{{ if $fa }}زبان: فارسی و انگلیسی{{ else }}languages, incl. فارسی{{ end }}</span></div>
+<div><b>{{ if $fa }}همه{{ else }}All{{ end }}</b><span>{{ if $fa }}پروتکل‌ها، کنار هم{{ else }}protocols, side by side{{ end }}</span></div>
+<div><b>{{ if $fa }}معکوس{{ else }}Reverse{{ end }}</b><span>{{ if $fa }}نود پشت NAT هم وصل می‌شود{{ else }}nodes behind NAT connect too{{ end }}</span></div>
+<div><b>{{ if $fa }}همان دامنه{{ else }}Same domain{{ end }}</b><span>{{ if $fa }}ربات و سایت کنار پنل{{ else }}bots and sites beside the panel{{ end }}</span></div>
+<div><b>{{ if $fa }}فارسی{{ else }}فارسی{{ end }}</b><span>{{ if $fa }}مستندات به زبان خودتان{{ else }}docs in your language too{{ end }}</span></div>
 </section>
 
 <section class="row">
 <div class="row-text"><span class="eyebrow">{{ if $fa }}کاربران{{ else }}Users{{ end }}</span>
-<h2>{{ if $fa }}کاربر بسازید؛ اشتراک خودش به‌روز می‌ماند{{ else }}Add a user. The subscription keeps itself current.{{ end }}</h2>
-<p>{{ if $fa }}حجم، زمان، سرویس و گروه را تعیین کنید و لینک اشتراک را تحویل دهید. صفحه اشتراک مصرف و روزهای باقی‌مانده را زنده نشان می‌دهد، کانفیگ‌ها و QR را برای هر پلتفرم می‌دهد و با Placeholder برای کاربر منقضی پیام می‌فرستد.{{ else }}Set traffic, expiry, service and group, then hand over the subscription link. The subscription page shows usage and remaining days live, offers configs and QR codes per platform, and speaks to expired users through placeholders.{{ end }}</p>
+<h2>{{ if $fa }}کاربر را بسازید؛ لینکش همیشه تازه است{{ else }}Add a user. Their link stays fresh.{{ end }}</h2>
+<p>{{ if $fa }}حجم و زمان را مشخص کنید و لینک را بفرستید؛ از آن به بعد کاربر خودش مصرف و روزهای باقی‌مانده‌اش را می‌بیند، کانفیگش را برای گوشی یا کامپیوتر برمی‌دارد و وقتی اشتراکش تمام شد، به‌جای خطای نامفهوم پیام خودتان را می‌خواند.{{ else }}Set the traffic and expiry and send the link. From there users see their own usage and remaining days, grab configs for phone or computer, and when the subscription ends they read your message instead of a cryptic error.{{ end }}</p>
 <a class="text-link" href="docs/users/">{{ if $fa }}راهنمای کاربران ←{{ else }}The users guide →{{ end }}</a></div>
-<figure class="row-shot"><img loading="lazy" src="{{ printf "%sfigs/%s-create-user-0.webp" $p .Lang }}" alt="Create user"><figcaption>{{ if $fa }}ساخت کاربر — فیلدها با کادر و شماره مشخص شده‌اند{{ else }}Creating a user — fields boxed and numbered{{ end }}</figcaption></figure>
+<figure class="row-shot"><img loading="lazy" src="{{ printf "%sfigs/%s-create-user-0.webp" $p .Lang }}" alt="Create user"><figcaption>{{ if $fa }}ساخت کاربر؛ هر فیلد شماره دارد{{ else }}Creating a user, field by field{{ end }}</figcaption></figure>
 </section>
 
 <section class="row rev">
 <div class="row-text"><span class="eyebrow">{{ if $fa }}اینباند و هاست{{ else }}Inbounds &amp; hosts{{ end }}</span>
-<h2>{{ if $fa }}تصمیم بگیرید هر اتصال از کجا وارد شود{{ else }}Decide where every connection enters{{ end }}</h2>
-<p>{{ if $fa }}از VMess و VLESS تا WireGuard و OpenVPN؛ ترنسپورت، امنیت، فال‌بک و اسنیفینگ هر اینباند جداگانه تنظیم می‌شود. هاست‌ها آدرس و SNI را می‌چرخانند تا یک دامنه سوخته کل سرویس را نخواباند.{{ else }}From VMess and VLESS to WireGuard and OpenVPN; transport, security, fallbacks and sniffing per inbound. Hosts rotate addresses and SNI so one burned domain never takes the service down.{{ end }}</p>
+<h2>{{ if $fa }}اتصال از کجا وارد شود؟ دست شماست{{ else }}Where connections enter is up to you{{ end }}</h2>
+<p>{{ if $fa }}VLESS و VMess و Trojan تا WireGuard و OpenVPN؛ همه اینجایند. برای هر کدام ترنسپورت و امنیتش را جدا تنظیم کنید و هاست‌ها را بچرخانید تا اگر دامنه‌ای سوخت، بقیه سرویس سر پا بماند.{{ else }}VLESS, VMess and Trojan through to WireGuard and OpenVPN, all here. Tune transport and security for each, and rotate hosts so a burned domain never takes everything with it.{{ end }}</p>
 <a class="text-link" href="docs/admin/inbounds/">{{ if $fa }}راهنمای اینباند ←{{ else }}The inbounds guide →{{ end }}</a></div>
-<figure class="row-shot"><img loading="lazy" src="{{ printf "%sfigs/%s-inbounds-0.webp" $p .Lang }}" alt="Inbounds"><figcaption>{{ if $fa }}اینباندها — پروتکل، ترنسپورت و امنیت{{ else }}Inbounds — protocol, transport, security{{ end }}</figcaption></figure>
+<figure class="row-shot"><img loading="lazy" src="{{ printf "%sfigs/%s-inbounds-0.webp" $p .Lang }}" alt="Inbounds"><figcaption>{{ if $fa }}اینباندها؛ پروتکل، ترنسپورت، امنیت{{ else }}Inbounds: protocol, transport, security{{ end }}</figcaption></figure>
 </section>
 
 <section class="row">
 <div class="row-text"><span class="eyebrow">{{ if $fa }}نودها{{ else }}Nodes{{ end }}</span>
-<h2>{{ if $fa }}سرورها را اضافه کنید؛ پنل بقیه‌اش را می‌برد{{ else }}Add servers. The panel carries the rest.{{ end }}</h2>
-<p>{{ if $fa }}نود معمولی یا معکوس برای سرورهای پشت NAT، نصب با یک دستور، همگام‌سازی خودکار کانفیگ و مانیتورینگ زنده. HAProxy هم چند وب‌سایت و مسیر را روی یک پورت می‌نشاند.{{ else }}Normal or reverse nodes for servers behind NAT, one-command install, automatic config sync and live monitoring. HAProxy puts several sites and routes on a single port.{{ end }}</p>
+<h2>{{ if $fa }}سرور را وصل کنید، بقیه‌اش با پنل{{ else }}Attach a server. The panel handles the rest.{{ end }}</h2>
+<p>{{ if $fa }}یک دستور روی سرور اجرا کنید و تمام؛ کانفیگ خودش همگام می‌شود و وضعیتش را زنده می‌بینید. سرور پشت NAT است؟ نود معکوس خودش به پنل وصل می‌شود.{{ else }}Run one command on the server and you are done; configs sync themselves and you watch the status live. Server behind NAT? A reverse node dials the panel on its own.{{ end }}</p>
 <a class="text-link" href="docs/admin/nodes/">{{ if $fa }}راهنمای نود ←{{ else }}The nodes guide →{{ end }}</a></div>
-<figure class="row-shot"><img loading="lazy" src="{{ printf "%sfigs/%s-nodes-0.webp" $p .Lang }}" alt="Nodes"><figcaption>{{ if $fa }}نودها — وضعیت اتصال و همگام‌سازی{{ else }}Nodes — connection and sync state{{ end }}</figcaption></figure>
+<figure class="row-shot"><img loading="lazy" src="{{ printf "%sfigs/%s-nodes-0.webp" $p .Lang }}" alt="Nodes"><figcaption>{{ if $fa }}نودها؛ چه کسی وصل است، چه کسی نیست{{ else }}Nodes: who is connected, who is not{{ end }}</figcaption></figure>
 </section>
 
 <section class="row rev">
 <div class="row-text"><span class="eyebrow">{{ if $fa }}اپلیکیشن خارجی{{ else }}External apps{{ end }}</span>
-<h2>{{ if $fa }}ربات و سایت، روی همان دامنه پنل{{ else }}Bots and sites, on the panel domain{{ end }}</h2>
-<p>{{ if $fa }}ربات تلگرام یا سایت PHP و Node و استاتیک را روی دامنه‌ای که گواهی دارد بالا بیاورید؛ هر اپ کاربر و سوکت ایزوله خودش را دارد و چند ربات روی یک دامنه با مسیر وب‌هوک کنار هم می‌نشینند.{{ else }}Run a Telegram bot or a PHP, Node or static site on a domain that already has a certificate; each app gets its own isolated user and socket, and several bots share one domain by webhook path.{{ end }}</p>
+<h2>{{ if $fa }}رباتتان را هم همین‌جا بالا بیاورید{{ else }}Run your bot here too{{ end }}</h2>
+<p>{{ if $fa }}برای ربات فروش یا سایتتان سرور جدا لازم نیست. روی همان دامنه‌ای که گواهی دارد بالا می‌آید و از بقیه اپ‌ها جداست؛ چند ربات هم روی یک دامنه کنار هم کار می‌کنند.{{ else }}Your sales bot or website does not need its own server. It runs on a domain that already has a certificate, isolated from the other apps, and several bots happily share one domain.{{ end }}</p>
 <a class="text-link" href="docs/admin/external-apps/">{{ if $fa }}راهنمای اپ خارجی ←{{ else }}The external apps guide →{{ end }}</a></div>
-<figure class="row-shot"><img loading="lazy" src="{{ printf "%sfigs/%s-external-apps-0.webp" $p .Lang }}" alt="External apps"><figcaption>{{ if $fa }}اپ‌های خارجی — قالب، دامنه و دیپلوی{{ else }}External apps — template, domain, deploy{{ end }}</figcaption></figure>
+<figure class="row-shot"><img loading="lazy" src="{{ printf "%sfigs/%s-external-apps-0.webp" $p .Lang }}" alt="External apps"><figcaption>{{ if $fa }}اپ‌های خارجی؛ قالب، دامنه، دیپلوی{{ else }}External apps: template, domain, deploy{{ end }}</figcaption></figure>
 </section>
 
 <section class="band"><div class="band-inner">
 <span class="eyebrow">{{ if $fa }}Recent Actions{{ else }}Recent Actions{{ end }}</span>
-<h2>{{ if $fa }}هر تغییری ثبت می‌شود؛ قابل برگشت هم هست.{{ else }}Every change is recorded. And reversible.{{ end }}</h2>
-<p>{{ if $fa }}چه کسی، چه چیزی را، از چه مقداری به چه مقداری تغییر داد؛ با اسنپ‌شات قبل و بعد و دکمه بازگردانی. برای وقتی که یک تنظیم اشتباه کل سرویس را خوابانده است.{{ else }}Who changed what, from which value to which, with before/after snapshots and a restore button — for the day one wrong setting takes the service down.{{ end }}</p>
+<h2>{{ if $fa }}اشتباه کردید؟ برگردانیدش.{{ else }}Made a mistake? Undo it.{{ end }}</h2>
+<p>{{ if $fa }}پنل یادش می‌ماند چه کسی چه چیزی را عوض کرده؛ قبل و بعدش را نگه می‌دارد تا اگر تنظیمی سرویس را خواباند، با یک دکمه به حالت قبل برگردید.{{ else }}The panel remembers who changed what, and keeps the before and after. If a setting takes the service down, one button brings it back.{{ end }}</p>
 <a class="text-link" href="docs/admin/monitoring/">{{ if $fa }}مانیتورینگ و Recent Actions ←{{ else }}Monitoring &amp; Recent Actions →{{ end }}</a>
 </div></section>
 
 <section class="lp">
-<div class="lp-head"><span class="eyebrow">{{ if $fa }}و بقیه‌اش{{ else }}And the rest{{ end }}</span>
-<h2>{{ if $fa }}چیزهای کوچک هم پوشش داده شده‌اند{{ else }}The small things are covered too{{ end }}</h2></div>
+<div class="lp-head"><span class="eyebrow">{{ if $fa }}هنوز تمام نشده{{ else }}There is more{{ end }}</span>
+<h2>{{ if $fa }}خرده‌کاری‌هایی که روزی به کارتان می‌آید{{ else }}The little things you will need one day{{ end }}</h2></div>
 <div class="cards">
-<a class="card" href="docs/admin/monitoring/"><h3>{{ if $fa }}اتصال‌های زنده و لاگ{{ else }}Live connections &amp; logs{{ end }}</h3><p>{{ if $fa }}ببینید چه کسی به کجا وصل است و لاگ Xray را زنده دنبال کنید.{{ else }}See who is connected where and follow the Xray log live.{{ end }}</p></a>
-<a class="card" href="docs/admin/ssl-certificates/"><h3>{{ if $fa }}گواهی SSL{{ else }}SSL certificates{{ end }}</h3><p>{{ if $fa }}Let's Encrypt و ZeroSSL، SNI و تمدید خودکار برای همه دامنه‌ها.{{ else }}Let's Encrypt and ZeroSSL, SNI and auto-renewal for every domain.{{ end }}</p></a>
-<a class="card" href="docs/admin/mcp/"><h3>MCP</h3><p>{{ if $fa }}پنل را به ابزارهای هوش مصنوعی وصل کنید؛ با مجوز خواندن و نوشتن جدا.{{ else }}Connect the panel to AI tools, with separate read and write permissions.{{ end }}</p></a>
-<a class="card" href="docs/admin/phpmyadmin/"><h3>phpMyAdmin</h3><p>{{ if $fa }}دیتابیس را از داخل پنل و با ورود خودکار مدیریت کنید.{{ else }}Manage the database from inside the panel with auto-login.{{ end }}</p></a>
-<a class="card" href="docs/admin/telegram-bot/"><h3>{{ if $fa }}ربات و بکاپ تلگرام{{ else }}Telegram bot &amp; backup{{ end }}</h3><p>{{ if $fa }}اعلان، بکاپ زمان‌بندی‌شده و بازیابی از داخل تلگرام.{{ else }}Notifications, scheduled backups and restore from Telegram.{{ end }}</p></a>
-<a class="card" href="docs/admin/api-docs/"><h3>API</h3><p>{{ if $fa }}مرجع کامل API برای ساخت ربات فروش و یکپارچه‌سازی.{{ else }}The full API reference for sales bots and integrations.{{ end }}</p></a>
+<a class="card" href="docs/admin/monitoring/"><h3>{{ if $fa }}اتصال‌های زنده و لاگ{{ else }}Live connections &amp; logs{{ end }}</h3><p>{{ if $fa }}همین حالا چه کسی به کجا وصل است؟ ببینید.{{ else }}Who is connected where, right now? Look.{{ end }}</p></a>
+<a class="card" href="docs/admin/ssl-certificates/"><h3>{{ if $fa }}گواهی SSL{{ else }}SSL certificates{{ end }}</h3><p>{{ if $fa }}گواهی بگیرید و دیگر به فکر تمدیدش نباشید.{{ else }}Get a certificate and stop thinking about renewal.{{ end }}</p></a>
+<a class="card" href="docs/admin/mcp/"><h3>MCP</h3><p>{{ if $fa }}پنل را به دستیار هوش مصنوعی‌تان وصل کنید؛ با دسترسی‌ای که خودتان تعیین می‌کنید.{{ else }}Plug the panel into your AI assistant, with exactly the access you allow.{{ end }}</p></a>
+<a class="card" href="docs/admin/phpmyadmin/"><h3>phpMyAdmin</h3><p>{{ if $fa }}دیتابیس، بدون خروج از پنل.{{ else }}Your database, without leaving the panel.{{ end }}</p></a>
+<a class="card" href="docs/admin/telegram-bot/"><h3>{{ if $fa }}ربات و بکاپ تلگرام{{ else }}Telegram bot &amp; backup{{ end }}</h3><p>{{ if $fa }}بکاپ‌ها خودشان به تلگرامتان می‌آیند.{{ else }}Backups arrive in your Telegram on their own.{{ end }}</p></a>
+<a class="card" href="docs/admin/api-docs/"><h3>API</h3><p>{{ if $fa }}برای وقتی که می‌خواهید ربات فروش خودتان را بنویسید.{{ else }}For when you write your own sales bot.{{ end }}</p></a>
 </div>
 </section>
 
 <section class="lp">
 <div class="lp-head"><span class="eyebrow">{{ if $fa }}شروع سریع{{ else }}Quick start{{ end }}</span>
-<h2>{{ if $fa }}سه قدم تا اولین کاربر{{ else }}Three steps to your first user{{ end }}</h2></div>
+<h2>{{ if $fa }}اولین کاربر، در سه قدم{{ else }}Your first user, in three steps{{ end }}</h2></div>
 <div class="cards">
-<div class="card"><span class="num">1</span><h3>{{ if $fa }}اینباند بسازید{{ else }}Create an inbound{{ end }}</h3><p>{{ if $fa }}پروتکل و پورت و امنیت را انتخاب کنید.{{ else }}Pick a protocol, port and security.{{ end }}</p></div>
-<div class="card"><span class="num">2</span><h3>{{ if $fa }}هاست تعریف کنید{{ else }}Define a host{{ end }}</h3><p>{{ if $fa }}آدرسی که کاربر به آن وصل می‌شود، با چرخش اگر خواستید.{{ else }}The address users connect to, rotating if you like.{{ end }}</p></div>
-<div class="card"><span class="num">3</span><h3>{{ if $fa }}کاربر و اشتراک{{ else }}User &amp; subscription{{ end }}</h3><p>{{ if $fa }}حجم و زمان بدهید و لینک اشتراک را تحویل دهید. تمام.{{ else }}Set traffic and expiry, hand over the link. That is the whole ritual.{{ end }}</p></div>
+<div class="card"><span class="num">1</span><h3>{{ if $fa }}اینباند بسازید{{ else }}Create an inbound{{ end }}</h3><p>{{ if $fa }}پروتکل را انتخاب کنید؛ بقیه‌اش چند کلیک است.{{ else }}Pick a protocol. The rest is a few clicks.{{ end }}</p></div>
+<div class="card"><span class="num">2</span><h3>{{ if $fa }}هاست تعریف کنید{{ else }}Define a host{{ end }}</h3><p>{{ if $fa }}آدرسی که کاربر به آن وصل می‌شود را مشخص کنید.{{ else }}Point users at an address that works.{{ end }}</p></div>
+<div class="card"><span class="num">3</span><h3>{{ if $fa }}کاربر و اشتراک{{ else }}User &amp; subscription{{ end }}</h3><p>{{ if $fa }}حجم و زمان بدهید، لینک را بفرستید. تمام شد.{{ else }}Set traffic and expiry, send the link. Done.{{ end }}</p></div>
 </div>
 </section>
 
 <section class="lp">
 <div class="lp-head"><span class="eyebrow">{{ if $fa }}پروتکل‌ها{{ else }}Protocols{{ end }}</span>
-<h2>{{ if $fa }}تقریباً همه‌چیز، در یک فهرست{{ else }}Almost everything, in one list{{ end }}</h2>
-<p>{{ if $fa }}۲۳ پروتکل با ترنسپورت‌های TCP و WS و gRPC و XHTTP و امنیت TLS و REALITY.{{ else }}23 protocols over TCP, WS, gRPC and XHTTP transports, with TLS and REALITY security.{{ end }}</p></div>
+<h2>{{ if $fa }}هر پروتکلی که اسمش را شنیده‌اید{{ else }}Every protocol you have heard of{{ end }}</h2>
+<p>{{ if $fa }}از VLESS و REALITY تا WireGuard و OpenVPN؛ هر کدام با ترنسپورت و تنظیمات خودش، همه در یک پنل.{{ else }}From VLESS and REALITY to WireGuard and OpenVPN, each with its own transports and settings, all in one panel.{{ end }}</p></div>
 <div class="chips"><span>VLESS</span><span>VMess</span><span>Trojan</span><span>Shadowsocks</span><span>Hysteria2</span><span>WireGuard</span><span>AmneziaWG</span><span>OpenVPN</span><span>OpenConnect</span><span>IKEv2</span><span>L2TP</span><span>SSTP</span><span>AnyTLS</span><span>ShadowTLS</span><span>NaïveProxy</span><span>XHTTP</span><span>REALITY</span><span>SOCKS</span><span>HTTP</span><span>Tunnel</span></div>
-<p style="margin-top:1.4rem"><a class="text-link" href="docs/admin/inbounds/">{{ if $fa }}همه پروتکل‌ها و فیلدهایشان ←{{ else }}Every protocol and its fields →{{ end }}</a></p>
+<p style="margin-top:1.4rem"><a class="text-link" href="docs/admin/inbounds/">{{ if $fa }}همه پروتکل‌ها، یکی‌یکی ←{{ else }}Every protocol, one by one →{{ end }}</a></p>
 </section>
 
 <section class="lp faq">
 <div class="lp-head"><span class="eyebrow">{{ if $fa }}پرسش‌ها{{ else }}Questions{{ end }}</span>
-<h2>{{ if $fa }}قبل از اینکه بپرسید{{ else }}Before you ask{{ end }}</h2></div>
-<details><summary>{{ if $fa }}این مستندات برای کدام نسخه است؟{{ else }}Which version do these docs cover?{{ end }}</summary><p>{{ if $fa }}برای نسخه فعلی پنل ربکا؛ هر بخش با اسکرین‌شات واقعی همان نسخه آموزش داده شده و فیلدها یک‌به‌یک توضیح داده شده‌اند.{{ else }}The current Rebecca panel; every section is taught with real screenshots of that version, field by field.{{ end }}</p></details>
-<details><summary>{{ if $fa }}کاربر منقضی چه می‌بیند؟{{ else }}What does an expired user see?{{ end }}</summary><p>{{ if $fa }}یک کانفیگ نمایشی با پیام شما به‌جای نام سرور؛ متن پیام برای منقضی، محدود و غیرفعال جدا تنظیم می‌شود.{{ else }}A placeholder config carrying your message as its name; the text is set separately for expired, limited and disabled users.{{ end }}</p></details>
-<details><summary>{{ if $fa }}نود پشت NAT هم وصل می‌شود؟{{ else }}Can a node behind NAT connect?{{ end }}</summary><p>{{ if $fa }}بله؛ نود معکوس خودش به مستر وصل می‌شود و نیازی به IP عمومی و پورت باز روی نود نیست.{{ else }}Yes; a reverse node dials the master itself, so it needs no public IP or open port.{{ end }}</p></details>
-<details><summary>{{ if $fa }}چند ربات روی یک دامنه می‌نشیند؟{{ else }}Can several bots share one domain?{{ end }}</summary><p>{{ if $fa }}بله؛ هر اپ مسیر وب‌هوک خودش را دارد و کاربر و سوکتش از بقیه ایزوله است.{{ else }}Yes; each app has its own webhook path, isolated user and socket.{{ end }}</p></details>
+<h2>{{ if $fa }}سؤال‌هایی که زیاد پرسیده می‌شود{{ else }}Questions people actually ask{{ end }}</h2></div>
+<details><summary>{{ if $fa }}این آموزش‌ها برای نسخه‌ای است که من دارم؟{{ else }}Do these guides match my version?{{ end }}</summary><p>{{ if $fa }}عکس‌ها از خود پنل گرفته شده‌اند، نه از ماکت. اگر صفحه‌ای را باز کنید، همان چیزی را می‌بینید که اینجا می‌بینید.{{ else }}The screenshots come from the real panel, not mockups. Open a page and you will see exactly what you see here.{{ end }}</p></details>
+<details><summary>{{ if $fa }}اشتراک کاربرم تمام شود، چه می‌بیند؟{{ else }}When a subscription ends, what do they see?{{ end }}</summary><p>{{ if $fa }}به‌جای کانفیگ خراب، پیام خودتان را می‌بیند؛ مثلاً «اشتراک شما تمام شده، برای تمدید پیام بدهید». برای تمام‌شده، محدود و غیرفعال هم متن جدا دارید.{{ else }}Your own message instead of a broken config, like “your subscription has ended, message us to renew”. Separate texts for expired, limited and disabled.{{ end }}</p></details>
+<details><summary>{{ if $fa }}سرورم IP عمومی ندارد، باز هم می‌شود؟{{ else }}My server has no public IP. Still possible?{{ end }}</summary><p>{{ if $fa }}بله. نود معکوس خودش به پنل زنگ می‌زند؛ نه IP عمومی می‌خواهد، نه پورت باز.{{ else }}Yes. A reverse node calls the panel itself; no public IP, no open port needed.{{ end }}</p></details>
+<details><summary>{{ if $fa }}دو تا ربات روی یک دامنه جا می‌شود؟{{ else }}Do two bots fit on one domain?{{ end }}</summary><p>{{ if $fa }}بله، هر ربات مسیر خودش را دارد و کاری به کار بقیه ندارد.{{ else }}Yes. Each bot gets its own path and minds its own business.{{ end }}</p></details>
 </section>
 
 <section class="cta">
-<h2>{{ if $fa }}آماده‌اید؟{{ else }}Ready?{{ end }}</h2>
-<p>{{ if $fa }}مستندات کامل، دوزبانه و با جستجو در دسترس است.{{ else }}The full documentation is bilingual and searchable.{{ end }}</p>
+<h2>{{ if $fa }}از کجا شروع کنیم؟{{ else }}Where shall we start?{{ end }}</h2>
+<p>{{ if $fa }}هر بخشی را که لازم دارید باز کنید؛ عکس و توضیحش همان‌جاست.{{ else }}Open whichever part you need; the picture and the explanation are right there.{{ end }}</p>
 <div class="hero-actions">
-<a class="btn btn-primary" href="docs/">{{ if $fa }}رفتن به مستندات{{ else }}Go to the docs{{ end }}</a>
+<a class="btn btn-primary" href="docs/">{{ if $fa }}باز کردن مستندات{{ else }}Open the docs{{ end }}</a>
 <a class="btn btn-ghost" href="https://github.com/rebeccapanel/Rebecca">GitHub</a>
 </div>
 </section>
@@ -327,7 +327,7 @@ a.path-card:hover,.card:hover{transform:translateY(-3px);box-shadow:0 16px 40px 
 <footer>
 <div class="footer-inner">
 <div class="footer-brand"><img src="{{ printf "%slogo.png" $p }}" alt="Rebecca"><b>{{ if $fa }}ربکا{{ else }}Rebecca{{ end }}</b>
-<p>{{ if $fa }}پنل مدیریت پروکسی؛ کاربر، اینباند، نود و اپ خارجی در یک جا.{{ else }}The proxy management panel: users, inbounds, nodes and external apps in one place.{{ end }}</p></div>
+<p>{{ if $fa }}تمام پروتکل‌ها، در یک پنل.{{ else }}Every protocol. One panel.{{ end }}</p></div>
 <div class="footer-col"><h3>{{ if $fa }}مستندات{{ else }}Docs{{ end }}</h3><ul>
 <li><a href="docs/users/">{{ if $fa }}کاربران{{ else }}Users{{ end }}</a></li>
 <li><a href="docs/admin/inbounds/">{{ if $fa }}اینباندها{{ else }}Inbounds{{ end }}</a></li>
