@@ -10,79 +10,286 @@
 @font-face{font-family:Vazirmatn;src:url({{ printf "%sfonts/Vazirmatn-Regular.ttf" $p }});font-weight:400}
 @font-face{font-family:Vazirmatn;src:url({{ printf "%sfonts/Vazirmatn-Bold.ttf" $p }});font-weight:700}
 @font-face{font-family:Vazirmatn;src:url({{ printf "%sfonts/Vazirmatn-ExtraBold.ttf" $p }});font-weight:800}
-:root{--bg:#F3EFE7;--surface:#FBF8F1;--ink:#211D18;--muted:#6B6257;--brick:#9A3B26;--line:#DDD3C2}
-html[data-theme=dark]{--bg:#171512;--surface:#201D19;--ink:#EFE9DC;--muted:#A79C8C;--brick:#D97B5F;--line:#38322B}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,system-ui,sans-serif;line-height:1.9}
-a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 24px}
-header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;gap:14px;padding-top:16px;padding-bottom:16px}
-header img{width:38px;height:38px;object-fit:contain;filter:invert(1)}html[data-theme=dark] header img{filter:none}.brand{white-space:nowrap;font-weight:800;font-size:1.15rem}.brand small{display:block;font-weight:400;color:var(--muted);font-size:.78rem;line-height:1.2}
-nav{margin-inline-start:auto;display:flex;gap:18px;align-items:center;font-size:.95rem}nav button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 14px;font:inherit;cursor:pointer}
-.hero{padding:72px 0 40px;text-align:center}.kicker{color:var(--brick);font-weight:700}
-h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.25;margin:.3em 0;font-weight:800}h1 em{color:var(--brick);font-style:normal}
-.lead{max-width:720px;margin:auto;color:var(--muted);font-size:1.12rem}
-.cta{display:flex;gap:14px;justify-content:center;margin:30px 0 46px;flex-wrap:wrap}
-.btn{border:1px solid var(--ink);border-radius:999px;padding:10px 28px;font-weight:700;display:inline-block}.btn.primary{background:var(--brick);border-color:var(--brick);color:#fff}
-.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}.shot img{width:100%;display:block}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:56px 0}
-.stats div{padding:22px;text-align:center}.stats b{font-size:1.9rem;display:block;color:var(--brick)}.stats span{color:var(--muted);font-size:.9rem}
-section{padding:34px 0}h2{font-size:1.9rem;margin:.2em 0 .4em}.sub{color:var(--muted);max-width:680px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}.card .num{color:var(--brick);font-weight:800}.card h3{margin:.4em 0}.card p{color:var(--muted);margin:0}
-.split{display:grid;grid-template-columns:1fr 1.4fr;gap:36px;align-items:center}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.92rem}footer .wrap{display:flex;gap:18px;flex-wrap:wrap}
-@media(max-width:760px){.grid,.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{padding-top:44px}}
+:root{--accent:#c22e3d;--accent-text:#a92434;--bg:#fbfbfa;--bg-subtle:#f3f3f1;--surface:#fefefd;--border:#e2e2de;--border-subtle:#ededea;--heading:#131314;--text:#3a3a3c;--text2:#5e5e60;--muted:#6e6e71;--gutter:clamp(1.25rem,4vw,2.5rem);--max:1440px;--ease:cubic-bezier(.16,1,.3,1)}
+html[data-theme=dark]{--accent:#e05260;--accent-text:#f08a94;--bg:#0b0b0c;--bg-subtle:#121213;--surface:#17171a;--border:#232326;--border-subtle:#1a1a1d;--heading:#f2f1ef;--text:#c9c7c3;--text2:#8e8c88;--muted:#85837e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,system-ui,sans-serif;line-height:1.75}
+a{color:inherit;text-decoration:none}h1,h2,h3{color:var(--heading)}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-subtle)}
+.hwrap{max-width:var(--max);margin:auto;padding:0 var(--gutter);height:64px;display:flex;align-items:center;gap:14px}
+header img{width:34px;height:34px;object-fit:contain;filter:invert(1)}html[data-theme=dark] header img{filter:none}
+.brand{font-weight:800;color:var(--heading);font-size:1.05rem}
+nav{margin-inline-start:auto;display:flex;gap:20px;align-items:center;font-size:.92rem;color:var(--text2)}
+nav a:hover{color:var(--heading)}nav button{background:none;border:1px solid var(--border);color:var(--text2);border-radius:6px;padding:4px 12px;font:inherit;cursor:pointer}
+/* hero: dark island, tilted screenshot backdrop, one window in front */
+.hero{position:relative;background:#0a0b0e;color:#c9c7c3;border-bottom:1px solid #23242a;overflow:hidden}
+.tilt-bg{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 0%;pointer-events:none}
+.tilt-grid{position:absolute;left:50%;top:-10%;width:190%;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;transform:translateX(-50%) rotateX(52deg) rotateZ(-22deg);transform-origin:50% 0%;opacity:.85}
+.tilt-grid img{width:100%;height:auto;border-radius:1rem;border:1px solid #2c2d35;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.tilt-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(48% 42% at 50% 36%,rgba(10,11,14,.9) 25%,rgba(10,11,14,.45) 70%,transparent 100%),linear-gradient(to bottom,rgba(10,11,14,.72),transparent 22%,transparent 70%,#0a0b0e)}
+.hero-inner{position:relative;z-index:1;text-align:center;max-width:var(--max);margin:auto;padding:clamp(3.5rem,9vh,6rem) var(--gutter) 0}
+.hero-copy{margin:auto;max-width:46rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.85rem;color:#f08a94;margin-bottom:1.25rem}
+.hero-eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid #e05260;background:#0a0b0e;box-shadow:inset 0 0 0 2px #0a0b0e,inset 0 0 0 4px #e05260}
+.hero h1{color:#f4f3f1;font-size:clamp(2.3rem,4.6vw,3.6rem);font-weight:800;line-height:1.3;margin:0}
+.hero h1 em{font-style:normal;color:#f08a94}
+.hero-sub{margin:1.25rem auto 0;max-width:56ch;color:#a9a7a3;font-size:1.08rem;line-height:1.9}
+.hero-actions{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;border-radius:8px;border:1px solid transparent;font-weight:700;transition:background .18s var(--ease),border-color .18s var(--ease)}
+.btn-primary{background:#c22e3d;color:#fff}.btn-primary:hover{background:#e05260}
+.btn-ghost{color:#f4f3f1;border-color:#3a3b44}.btn-ghost:hover{border-color:#6b6c78;background:rgba(255,255,255,.04)}
+.hero-note{margin-top:1.1rem;color:#7e7c78;font-size:.88rem}.hero-note b{color:#c9c7c3}
+.tilt-front{position:relative;margin:3.5rem auto 0;max-width:62rem;perspective:2000px}
+.tilt-front img{display:block;width:100%;height:auto;border-radius:.9rem .9rem 0 0;border:1px solid rgba(224,82,96,.45);border-bottom:0;transform:rotateX(16deg) rotateZ(-1.2deg);transform-origin:50% 100%;box-shadow:0 -10px 90px rgba(224,82,96,.3),0 40px 90px rgba(0,0,0,.6)}
+.route-strip{position:relative;z-index:1;max-width:var(--max);margin:auto;padding:2.5rem var(--gutter) clamp(2.5rem,6vh,3.5rem)}
+.route-line{border-top:2px dashed #5c2a30}
+.route-exits{display:grid;grid-template-columns:repeat(5,1fr);margin-top:-7px}
+.route-exit{position:relative;padding-top:1.1rem;padding-inline-end:1rem}
+.route-exit::before{content:"";position:absolute;top:0;inset-inline-start:0;width:12px;height:12px;border-radius:50%;background:#0a0b0e;border:2px solid var(--exit,#e05260);box-shadow:inset 0 0 0 2px #0a0b0e,inset 0 0 0 4px var(--exit,#e05260)}
+.route-exit b{display:block;color:#f4f3f1;font-weight:700}
+.route-exit span{color:#8e8c88;font-size:.85rem;line-height:1.6;display:block;margin-top:.15rem}
+.route-exit:nth-child(1){--exit:#e05260}.route-exit:nth-child(2){--exit:#4ac78e}.route-exit:nth-child(3){--exit:#4f9bff}.route-exit:nth-child(4){--exit:#e8b860}.route-exit:nth-child(5){--exit:#a9a7a3}
+/* sections */
+.paths,.lp{max-width:var(--max);margin:auto;padding:clamp(3rem,7vw,5rem) var(--gutter)}
+.paths{padding-bottom:0}.lp+.lp{padding-top:0}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin-bottom:.8rem;color:var(--accent-text);font-size:.82rem;font-weight:700}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--accent);background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--bg),inset 0 0 0 3px var(--accent)}
+.lp-head{max-width:42rem;margin-bottom:2.25rem}
+.lp-head h2{font-size:clamp(1.45rem,2.4vw,1.85rem);margin:0 0 .6rem}
+.lp-head p{color:var(--text2);margin:0;line-height:1.85}
+.paths-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin-top:1.6rem}
+a.path-card{display:block;border:1px solid var(--border);border-radius:12px;padding:1.3rem 1.4rem;background:var(--surface);transition:border-color .18s var(--ease)}
+a.path-card:hover{border-color:var(--accent)}
+.path-step{font-size:.8rem;color:var(--accent-text);font-weight:700}
+.path-card h3{margin:.45rem 0 .4rem;font-size:1.08rem}
+.path-card p{margin:0;color:var(--text2);font-size:.9rem;line-height:1.8}
+.path-links{margin-top:.9rem;color:var(--accent-text);font-size:.9rem;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));max-width:var(--max);margin:auto;padding:0 var(--gutter);border-bottom:1px solid var(--border)}
+.stats div{padding:1.6rem 1.25rem 1.6rem 0}
+.stats div+div{border-inline-start:1px solid var(--border-subtle);padding-inline-start:1.25rem}
+.stats b{display:block;font-size:clamp(1.7rem,3vw,2.3rem);color:var(--heading);font-weight:800}
+.stats span{color:var(--text2);font-size:.88rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;max-width:var(--max);margin:auto;padding:clamp(3rem,7vw,5rem) var(--gutter)}
+.row+.row{border-top:1px solid var(--border-subtle)}
+.row.rev .row-text{order:2}
+.row-text h2{margin:0 0 .9rem;font-size:clamp(1.45rem,2.4vw,1.85rem);line-height:1.45}
+.row-text p{margin:0 0 1.1rem;color:var(--text2);line-height:1.9}
+.text-link{color:var(--accent-text);font-weight:700}.text-link:hover{text-decoration:underline;text-underline-offset:.2em}
+.row-shot{margin:0}.row-shot img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:12px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.row-shot figcaption{margin-top:.65rem;color:var(--muted);font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr));gap:1rem}
+.card{padding:1.3rem 1.35rem;border:1px solid var(--border);border-radius:12px;background:var(--surface);transition:border-color .18s var(--ease)}
+a.card{display:block}.card:hover{border-color:var(--accent)}
+.card h3{margin:0 0 .45rem;font-size:1rem}.card p{margin:0;color:var(--text2);font-size:.9rem;line-height:1.8}
+.card .num{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;margin-bottom:.85rem;border-radius:50%;border:2px solid var(--accent);color:var(--accent-text);font-weight:800}
+.band{padding:clamp(3rem,8vw,5.5rem) var(--gutter);background:#0a0b0e;color:#c9c7c3;border-block:1px solid #23242a}
+.band-inner{max-width:44rem;margin:auto;text-align:center}
+.band .eyebrow{color:#f08a94}.band .eyebrow::before{border-color:#e05260;background:#0a0b0e;box-shadow:inset 0 0 0 1.5px #0a0b0e,inset 0 0 0 3px #e05260}
+.band h2{margin:0 0 .9rem;color:#f4f3f1;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.5}
+.band p{margin:0 0 1.1rem;color:#a9a7a3;line-height:1.9}
+.band .text-link{color:#f08a94}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips span{padding:.32rem .8rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-size:.88rem;direction:ltr}
+.faq{max-width:52rem}
+.faq details{border-bottom:1px solid var(--border);padding:1.05rem 0}
+.faq summary{cursor:pointer;color:var(--heading);font-weight:700}
+.faq summary::marker{color:var(--accent)}
+.faq details p{margin:.7rem 0 0;color:var(--text2);line-height:1.9}
+.cta{text-align:center;padding:clamp(3rem,7vw,5rem) var(--gutter);border-top:1px solid var(--border)}
+.cta h2{font-size:clamp(1.45rem,2.4vw,1.85rem);margin:0 0 .8rem}
+.cta p{margin:0 auto 1.6rem;color:var(--text2);max-width:52ch}
+.cta .btn-ghost{color:var(--heading);border-color:var(--border)}
+footer{border-top:1px solid var(--border);background:var(--bg-subtle)}
+.footer-inner{max-width:var(--max);margin:auto;padding:2.75rem var(--gutter) 2.25rem;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:2.5rem}
+.footer-brand img{width:34px;height:34px;object-fit:contain;filter:invert(1)}html[data-theme=dark] .footer-brand img{filter:none}
+.footer-brand b{display:block;margin-top:.8rem;color:var(--heading)}
+.footer-brand p{margin-top:.4rem;color:var(--text2);font-size:.9rem;line-height:1.8;max-width:34ch}
+.footer-col h3{font-size:.85rem;color:var(--muted);margin:0 0 .9rem}
+.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.footer-col a{color:var(--text2);font-size:.9rem}.footer-col a:hover{color:var(--heading)}
+.footer-base{max-width:var(--max);margin:auto;padding:1.1rem var(--gutter) 1.6rem;border-top:1px solid var(--border-subtle);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;color:var(--muted);font-size:.88rem}
+.route-dots{display:inline-flex;gap:.45rem}.route-dots i{width:8px;height:8px;border-radius:50%;border:2px solid var(--c);display:block}
+@media(max-width:56rem){.row{grid-template-columns:1fr}.row.rev .row-text{order:0}.footer-inner{grid-template-columns:1fr 1fr}.route-exits{grid-template-columns:repeat(2,1fr);gap:1.4rem 1rem}.route-line{border-top:0}.route-exit{border-top:2px dashed #5c2a30;padding-top:1rem}.route-exit::before{top:-7px}.tilt-grid{width:320%;grid-template-columns:repeat(2,1fr)}nav a.hide{display:none}}
+@media(max-width:34rem){.footer-inner{grid-template-columns:1fr}.tilt-bg::after{background:radial-gradient(90% 46% at 50% 34%,rgba(10,11,14,.94) 30%,rgba(10,11,14,.62) 72%,transparent 100%),linear-gradient(to bottom,rgba(10,11,14,.8),transparent 24%,transparent 68%,#0a0b0e)}}
 </style>
 <script>document.documentElement.dataset.theme=localStorage.getItem('color-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 </head>
 <body>
-<header><div class="wrap">
+<header><div class="hwrap">
 <img src="{{ printf "%slogo.png" $p }}" alt="Rebecca">
-<div class="brand">{{ if $fa }}ربکا{{ else }}Rebecca{{ end }}<small>{{ if $fa }}پنل مدیریت پروکسی{{ else }}Proxy management panel{{ end }}</small></div>
+<span class="brand">{{ if $fa }}ربکا{{ else }}Rebecca{{ end }}</span>
 <nav>
 <a href="docs/">{{ if $fa }}مستندات{{ else }}Docs{{ end }}</a>
+<a class="hide" href="docs/admin/inbounds/">{{ if $fa }}اینباندها{{ else }}Inbounds{{ end }}</a>
+<a class="hide" href="docs/admin/nodes/">{{ if $fa }}نودها{{ else }}Nodes{{ end }}</a>
 <a href="https://github.com/rebeccapanel/Rebecca">GitHub</a>
 {{ if $fa }}<a href="en/">English</a>{{ else }}<a href="../">فارسی</a>{{ end }}
 <button id="theme" aria-label="theme">◐</button>
 </nav></div></header>
-<main class="wrap">
-<div class="hero">
-<div class="kicker">{{ if $fa }}مستندات رسمی · فارسی و انگلیسی{{ else }}Official documentation · English &amp; فارسی{{ end }}</div>
-<h1>{{ if $fa }}پنل ربکا، <em>قدم‌به‌قدم</em><br>با تصویر و توضیح{{ else }}The Rebecca panel,<br><em>step by step</em>, in pictures{{ end }}</h1>
-<p class="lead">{{ if $fa }}از ساخت کاربر و اینباند تا نود، HAProxy و اپلیکیشن‌های خارجی؛ هر بخش با اسکرین‌شات واقعی پنل، کادر و شماره و توضیح خواندنی آموزش داده شده است.{{ else }}From users and inbounds to nodes, HAProxy and external apps — every section taught with real panel screenshots, numbered markers and readable explanations.{{ end }}</p>
-<div class="cta"><a class="btn primary" href="docs/">{{ if $fa }}شروع خواندن مستندات{{ else }}Start reading the docs{{ end }}</a>
-<a class="btn" href="https://github.com/rebeccapanel/Rebecca">{{ if $fa }}مخزن گیت‌هاب{{ else }}GitHub repository{{ end }}</a></div>
-<div class="shot"><img src="{{ printf "%sfigs/%s-dashboard-0.webp" $p .Lang }}" alt="Rebecca dashboard"></div>
+
+<section class="hero">
+<div class="tilt-bg" aria-hidden="true"><div class="tilt-grid">
+<img src="{{ printf "%sfigs/%s-inbounds-0.webp" $p .Lang }}" alt="" loading="eager">
+<img src="{{ printf "%sfigs/%s-nodes-0.webp" $p .Lang }}" alt="" loading="eager">
+<img src="{{ printf "%sfigs/%s-create-user-0.webp" $p .Lang }}" alt="" loading="eager">
+<img src="{{ printf "%sfigs/%s-dashboard-0.webp" $p .Lang }}" alt="" loading="eager">
+<img src="{{ printf "%sfigs/%s-hosts-0.webp" $p .Lang }}" alt="" loading="eager">
+<img src="{{ printf "%sfigs/%s-admins-0.webp" $p .Lang }}" alt="" loading="eager">
+<img src="{{ printf "%sfigs/%s-dashboard-0.webp" $p .Lang }}" alt="" loading="eager">
+<img src="{{ printf "%sfigs/%s-inbounds-0.webp" $p .Lang }}" alt="" loading="eager">
+<img src="{{ printf "%sfigs/%s-nodes-0.webp" $p .Lang }}" alt="" loading="eager">
+</div></div>
+<div class="hero-inner"><div class="hero-copy">
+<span class="hero-eyebrow">{{ if $fa }}پنل مدیریت پروکسی · فارسی و انگلیسی{{ else }}Proxy management panel · English &amp; فارسی{{ end }}</span>
+<h1>{{ if $fa }}همه کاربران و سرورها، <em>از یک پنل</em>.{{ else }}Every user and server, <em>from one panel</em>.{{ end }}</h1>
+<p class="hero-sub">{{ if $fa }}ربکا پنل مدیریت پروکسی است: کاربر و اشتراک بسازید، اینباند و هاست تعریف کنید، نود اضافه کنید و روی همان دامنه ربات و سایت بالا بیاورید. این مستندات هر بخش را قدم‌به‌قدم با اسکرین‌شات واقعی پنل و توضیح شماره‌دار آموزش می‌دهد.{{ else }}Rebecca is a proxy management panel: create users and subscriptions, define inbounds and hosts, add nodes, and run bots and sites on the same domain. These docs teach every section step by step with real panel screenshots and numbered explanations.{{ end }}</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="docs/">{{ if $fa }}شروع خواندن مستندات{{ else }}Start reading the docs{{ end }} ←</a>
+<a class="btn btn-ghost" href="https://github.com/rebeccapanel/Rebecca">GitHub</a>
 </div>
-<div class="stats">
-<div><b>{{ if $fa }}۴۳{{ else }}43{{ end }}</b><span>{{ if $fa }}موضوع آموزشی{{ else }}topics{{ end }}</span></div>
-<div><b>{{ if $fa }}۲{{ else }}2{{ end }}</b><span>{{ if $fa }}زبان: فارسی و انگلیسی{{ else }}languages: fa &amp; en{{ end }}</span></div>
+<p class="hero-note">{{ if $fa }}مستندات رسمی · <b>۴۳ موضوع</b> · <b>۲۳۴ شکل تصویری</b> حاشیه‌نویسی‌شده{{ else }}Official docs · <b>43 topics</b> · <b>234 annotated figures</b>{{ end }}</p>
+</div>
+<div class="tilt-front"><img src="{{ printf "%sfigs/%s-dashboard-0.webp" $p .Lang }}" alt="Rebecca dashboard" loading="eager"></div>
+</div>
+<div class="route-strip">
+<div class="route-line"></div>
+<div class="route-exits">
+<div class="route-exit"><b>{{ if $fa }}کاربر{{ else }}Users{{ end }}</b><span>{{ if $fa }}ساخت، تمدید و اشتراک{{ else }}create, renew, subscribe{{ end }}</span></div>
+<div class="route-exit"><b>{{ if $fa }}اینباند{{ else }}Inbounds{{ end }}</b><span>{{ if $fa }}۲۳ پروتکل، همه ترنسپورت‌ها{{ else }}23 protocols, every transport{{ end }}</span></div>
+<div class="route-exit"><b>{{ if $fa }}نود{{ else }}Nodes{{ end }}</b><span>{{ if $fa }}معمولی و معکوس، چند سرور{{ else }}normal and reverse, many servers{{ end }}</span></div>
+<div class="route-exit"><b>{{ if $fa }}هاست{{ else }}Hosts{{ end }}</b><span>{{ if $fa }}چرخش آدرس و SNI{{ else }}address and SNI rotation{{ end }}</span></div>
+<div class="route-exit"><b>{{ if $fa }}اپ خارجی{{ else }}External apps{{ end }}</b><span>{{ if $fa }}ربات و سایت روی همان دامنه{{ else }}bots and sites on the same domain{{ end }}</span></div>
+</div></div>
+</section>
+
+<section class="paths">
+<div class="lp-head"><span class="eyebrow">{{ if $fa }}از اینجا شروع کنید{{ else }}Start here{{ end }}</span>
+<h2>{{ if $fa }}مسیری را انتخاب کنید که شبیه شماست{{ else }}Pick the path that sounds like you{{ end }}</h2>
+<p>{{ if $fa }}هر راهنما قدم‌به‌قدم نوشته شده؛ با مثال و راهی برای اینکه مطمئن شوید درست انجام شده است.{{ else }}Every guide is written as steps you can follow in order, with an example and a way to check it worked.{{ end }}</p></div>
+<div class="paths-grid">
+<a class="path-card" href="docs/users/"><span class="path-step">01 · {{ if $fa }}تازه‌کار{{ else }}NEW HERE{{ end }}</span><h3>{{ if $fa }}فقط می‌خواهم کاربر بسازم{{ else }}I just want to add users{{ end }}</h3><p>{{ if $fa }}ساخت کاربر، تعیین حجم و زمان، لینک اشتراک و تمدید. چند دقیقه بیشتر طول نمی‌کشد.{{ else }}Create a user, set traffic and expiry, hand over the subscription link, renew later. A few minutes.{{ end }}</p><div class="path-links">{{ if $fa }}راهنمای کاربران ←{{ else }}Users guide →{{ end }}</div></a>
+<a class="path-card" href="docs/admin/inbounds/"><span class="path-step">02 · {{ if $fa }}روزمره{{ else }}EVERYDAY{{ end }}</span><h3>{{ if $fa }}می‌خواهم اینباند و هاست بچینم{{ else }}I want inbounds and hosts my way{{ end }}</h3><p>{{ if $fa }}پروتکل و ترنسپورت، REALITY، هاست‌های چرخشی و MyHosts برای هر ادمین.{{ else }}Protocols and transports, REALITY, rotating hosts and per-admin MyHosts.{{ end }}</p><div class="path-links">{{ if $fa }}اینباند و هاست ←{{ else }}Inbounds &amp; hosts →{{ end }}</div></a>
+<a class="path-card" href="docs/admin/nodes/"><span class="path-step">03 · {{ if $fa }}زیرساخت{{ else }}INFRASTRUCTURE{{ end }}</span><h3>{{ if $fa }}چند سرور دارم{{ else }}I run several servers{{ end }}</h3><p>{{ if $fa }}نود معمولی و معکوس، HAProxy، گواهی SSL و مانیتورینگ زنده همه نودها.{{ else }}Normal and reverse nodes, HAProxy, SSL certificates and live monitoring.{{ end }}</p><div class="path-links">{{ if $fa }}نود و زیرساخت ←{{ else }}Nodes &amp; infrastructure →{{ end }}</div></a>
+<a class="path-card" href="docs/admin/admins/"><span class="path-step">04 · {{ if $fa }}فروشنده{{ else }}SELLERS{{ end }}</span><h3>{{ if $fa }}ادمین و ریسلر دارم{{ else }}I have admins and resellers{{ end }}</h3><p>{{ if $fa }}نقش‌ها و ۴۵ مجوز، کیف پول، ریسلر و محدودیت‌های هر ادمین.{{ else }}Roles and 45 permissions, wallet, resellers and per-admin limits.{{ end }}</p><div class="path-links">{{ if $fa }}ادمین و دسترسی ←{{ else }}Admins &amp; access →{{ end }}</div></a>
+</div>
+</section>
+
+<section class="stats">
+<div><b>{{ if $fa }}۴۳{{ else }}43{{ end }}</b><span>{{ if $fa }}موضوع آموزشی{{ else }}topics, field by field{{ end }}</span></div>
 <div><b>{{ if $fa }}۲۳{{ else }}23{{ end }}</b><span>{{ if $fa }}پروتکل اینباند{{ else }}inbound protocols{{ end }}</span></div>
-<div><b>{{ if $fa }}۲۳۴{{ else }}234{{ end }}</b><span>{{ if $fa }}شکل تصویری حاشیه‌نویسی‌شده{{ else }}annotated figures{{ end }}</span></div>
-</div>
-<section>
-<div class="kicker">{{ if $fa }}از کجا شروع کنم؟{{ else }}Where do I start?{{ end }}</div>
-<h2>{{ if $fa }}مسیر خودتان را انتخاب کنید{{ else }}Pick your path{{ end }}</h2>
-<div class="grid">
-<a class="card" href="docs/users/"><div class="num">01</div><h3>{{ if $fa }}کاربران و اشتراک{{ else }}Users &amp; subscriptions{{ end }}</h3><p>{{ if $fa }}ساخت، تمدید، عملیات گروهی و صفحه اشتراک کاربر.{{ else }}Create, renew, bulk actions and the subscription page.{{ end }}</p></a>
-<a class="card" href="docs/admin/inbounds/"><div class="num">02</div><h3>{{ if $fa }}اینباند و هاست{{ else }}Inbounds &amp; hosts{{ end }}</h3><p>{{ if $fa }}۲۳ پروتکل، ترنسپورت‌ها، REALITY و چرخش آدرس هاست‌ها.{{ else }}23 protocols, transports, REALITY and host rotation.{{ end }}</p></a>
-<a class="card" href="docs/admin/nodes/"><div class="num">03</div><h3>{{ if $fa }}نود و زیرساخت{{ else }}Nodes &amp; infrastructure{{ end }}</h3><p>{{ if $fa }}نود معمولی و معکوس، HAProxy، SSL و مانیتورینگ.{{ else }}Normal and reverse nodes, HAProxy, SSL and monitoring.{{ end }}</p></a>
-<a class="card" href="docs/admin/external-apps/"><div class="num">04</div><h3>{{ if $fa }}اپلیکیشن خارجی{{ else }}External apps{{ end }}</h3><p>{{ if $fa }}ربات و سایت روی همان دامنه پنل، با کاربر ایزوله.{{ else }}Bots and sites on the panel domain, isolated per app.{{ end }}</p></a>
-<a class="card" href="docs/admin/admins/"><div class="num">05</div><h3>{{ if $fa }}ادمین و دسترسی{{ else }}Admins &amp; access{{ end }}</h3><p>{{ if $fa }}نقش‌ها، ۴۵ مجوز، ریسلر و کیف پول.{{ else }}Roles, 45 permissions, resellers and wallet.{{ end }}</p></a>
-<a class="card" href="docs/admin/api-docs/"><div class="num">06</div><h3>{{ if $fa }}API و MCP{{ else }}API &amp; MCP{{ end }}</h3><p>{{ if $fa }}مرجع کامل API و اتصال ابزارهای هوش مصنوعی با MCP.{{ else }}Full API reference and AI tooling over MCP.{{ end }}</p></a>
+<div><b>{{ if $fa }}۴۵{{ else }}45{{ end }}</b><span>{{ if $fa }}مجوز ادمین{{ else }}admin permissions{{ end }}</span></div>
+<div><b>{{ if $fa }}۲{{ else }}2{{ end }}</b><span>{{ if $fa }}زبان: فارسی و انگلیسی{{ else }}languages, incl. فارسی{{ end }}</span></div>
+</section>
+
+<section class="row">
+<div class="row-text"><span class="eyebrow">{{ if $fa }}کاربران{{ else }}Users{{ end }}</span>
+<h2>{{ if $fa }}کاربر بسازید؛ اشتراک خودش به‌روز می‌ماند{{ else }}Add a user. The subscription keeps itself current.{{ end }}</h2>
+<p>{{ if $fa }}حجم، زمان، سرویس و گروه را تعیین کنید و لینک اشتراک را تحویل دهید. صفحه اشتراک مصرف و روزهای باقی‌مانده را زنده نشان می‌دهد، کانفیگ‌ها و QR را برای هر پلتفرم می‌دهد و با Placeholder برای کاربر منقضی پیام می‌فرستد.{{ else }}Set traffic, expiry, service and group, then hand over the subscription link. The subscription page shows usage and remaining days live, offers configs and QR codes per platform, and speaks to expired users through placeholders.{{ end }}</p>
+<a class="text-link" href="docs/users/">{{ if $fa }}راهنمای کاربران ←{{ else }}The users guide →{{ end }}</a></div>
+<figure class="row-shot"><img loading="lazy" src="{{ printf "%sfigs/%s-create-user-0.webp" $p .Lang }}" alt="Create user"><figcaption>{{ if $fa }}ساخت کاربر — فیلدها با کادر و شماره مشخص شده‌اند{{ else }}Creating a user — fields boxed and numbered{{ end }}</figcaption></figure>
+</section>
+
+<section class="row rev">
+<div class="row-text"><span class="eyebrow">{{ if $fa }}اینباند و هاست{{ else }}Inbounds &amp; hosts{{ end }}</span>
+<h2>{{ if $fa }}تصمیم بگیرید هر اتصال از کجا وارد شود{{ else }}Decide where every connection enters{{ end }}</h2>
+<p>{{ if $fa }}از VMess و VLESS تا WireGuard و OpenVPN؛ ترنسپورت، امنیت، فال‌بک و اسنیفینگ هر اینباند جداگانه تنظیم می‌شود. هاست‌ها آدرس و SNI را می‌چرخانند تا یک دامنه سوخته کل سرویس را نخواباند.{{ else }}From VMess and VLESS to WireGuard and OpenVPN; transport, security, fallbacks and sniffing per inbound. Hosts rotate addresses and SNI so one burned domain never takes the service down.{{ end }}</p>
+<a class="text-link" href="docs/admin/inbounds/">{{ if $fa }}راهنمای اینباند ←{{ else }}The inbounds guide →{{ end }}</a></div>
+<figure class="row-shot"><img loading="lazy" src="{{ printf "%sfigs/%s-inbounds-0.webp" $p .Lang }}" alt="Inbounds"><figcaption>{{ if $fa }}اینباندها — پروتکل، ترنسپورت و امنیت{{ else }}Inbounds — protocol, transport, security{{ end }}</figcaption></figure>
+</section>
+
+<section class="row">
+<div class="row-text"><span class="eyebrow">{{ if $fa }}نودها{{ else }}Nodes{{ end }}</span>
+<h2>{{ if $fa }}سرورها را اضافه کنید؛ پنل بقیه‌اش را می‌برد{{ else }}Add servers. The panel carries the rest.{{ end }}</h2>
+<p>{{ if $fa }}نود معمولی یا معکوس برای سرورهای پشت NAT، نصب با یک دستور، همگام‌سازی خودکار کانفیگ و مانیتورینگ زنده. HAProxy هم چند وب‌سایت و مسیر را روی یک پورت می‌نشاند.{{ else }}Normal or reverse nodes for servers behind NAT, one-command install, automatic config sync and live monitoring. HAProxy puts several sites and routes on a single port.{{ end }}</p>
+<a class="text-link" href="docs/admin/nodes/">{{ if $fa }}راهنمای نود ←{{ else }}The nodes guide →{{ end }}</a></div>
+<figure class="row-shot"><img loading="lazy" src="{{ printf "%sfigs/%s-nodes-0.webp" $p .Lang }}" alt="Nodes"><figcaption>{{ if $fa }}نودها — وضعیت اتصال و همگام‌سازی{{ else }}Nodes — connection and sync state{{ end }}</figcaption></figure>
+</section>
+
+<section class="row rev">
+<div class="row-text"><span class="eyebrow">{{ if $fa }}اپلیکیشن خارجی{{ else }}External apps{{ end }}</span>
+<h2>{{ if $fa }}ربات و سایت، روی همان دامنه پنل{{ else }}Bots and sites, on the panel domain{{ end }}</h2>
+<p>{{ if $fa }}ربات تلگرام یا سایت PHP و Node و استاتیک را روی دامنه‌ای که گواهی دارد بالا بیاورید؛ هر اپ کاربر و سوکت ایزوله خودش را دارد و چند ربات روی یک دامنه با مسیر وب‌هوک کنار هم می‌نشینند.{{ else }}Run a Telegram bot or a PHP, Node or static site on a domain that already has a certificate; each app gets its own isolated user and socket, and several bots share one domain by webhook path.{{ end }}</p>
+<a class="text-link" href="docs/admin/external-apps/">{{ if $fa }}راهنمای اپ خارجی ←{{ else }}The external apps guide →{{ end }}</a></div>
+<figure class="row-shot"><img loading="lazy" src="{{ printf "%sfigs/%s-external-apps-0.webp" $p .Lang }}" alt="External apps"><figcaption>{{ if $fa }}اپ‌های خارجی — قالب، دامنه و دیپلوی{{ else }}External apps — template, domain, deploy{{ end }}</figcaption></figure>
+</section>
+
+<section class="band"><div class="band-inner">
+<span class="eyebrow">{{ if $fa }}Recent Actions{{ else }}Recent Actions{{ end }}</span>
+<h2>{{ if $fa }}هر تغییری ثبت می‌شود؛ قابل برگشت هم هست.{{ else }}Every change is recorded. And reversible.{{ end }}</h2>
+<p>{{ if $fa }}چه کسی، چه چیزی را، از چه مقداری به چه مقداری تغییر داد؛ با اسنپ‌شات قبل و بعد و دکمه بازگردانی. برای وقتی که یک تنظیم اشتباه کل سرویس را خوابانده است.{{ else }}Who changed what, from which value to which, with before/after snapshots and a restore button — for the day one wrong setting takes the service down.{{ end }}</p>
+<a class="text-link" href="docs/admin/monitoring/">{{ if $fa }}مانیتورینگ و Recent Actions ←{{ else }}Monitoring &amp; Recent Actions →{{ end }}</a>
 </div></section>
-<section class="split">
-<div><div class="kicker">{{ if $fa }}آموزش تصویری{{ else }}Visual teaching{{ end }}</div>
-<h2>{{ if $fa }}هر فیلد، با کادر و شماره{{ else }}Every field, boxed and numbered{{ end }}</h2>
-<p class="sub">{{ if $fa }}اسکرین‌شات‌های واقعی پنل با کادر آبی و نشان شماره مشخص شده‌اند و زیر هر شکل، توضیح همان شماره‌ها به زبان ساده آمده است.{{ else }}Real panel screenshots carry blue boxes and number badges, with the matching explanations right below each figure.{{ end }}</p>
-<p><a class="btn" href="docs/admin/inbounds/">{{ if $fa }}نمونه: ساخت اینباند{{ else }}Example: creating an inbound{{ end }}</a></p></div>
-<div class="shot"><img loading="lazy" src="{{ printf "%sfigs/%s-inbounds-0.webp" $p .Lang }}" alt="Inbounds"></div>
+
+<section class="lp">
+<div class="lp-head"><span class="eyebrow">{{ if $fa }}و بقیه‌اش{{ else }}And the rest{{ end }}</span>
+<h2>{{ if $fa }}چیزهای کوچک هم پوشش داده شده‌اند{{ else }}The small things are covered too{{ end }}</h2></div>
+<div class="cards">
+<a class="card" href="docs/admin/monitoring/"><h3>{{ if $fa }}اتصال‌های زنده و لاگ{{ else }}Live connections &amp; logs{{ end }}</h3><p>{{ if $fa }}ببینید چه کسی به کجا وصل است و لاگ Xray را زنده دنبال کنید.{{ else }}See who is connected where and follow the Xray log live.{{ end }}</p></a>
+<a class="card" href="docs/admin/ssl-certificates/"><h3>{{ if $fa }}گواهی SSL{{ else }}SSL certificates{{ end }}</h3><p>{{ if $fa }}Let's Encrypt و ZeroSSL، SNI و تمدید خودکار برای همه دامنه‌ها.{{ else }}Let's Encrypt and ZeroSSL, SNI and auto-renewal for every domain.{{ end }}</p></a>
+<a class="card" href="docs/admin/mcp/"><h3>MCP</h3><p>{{ if $fa }}پنل را به ابزارهای هوش مصنوعی وصل کنید؛ با مجوز خواندن و نوشتن جدا.{{ else }}Connect the panel to AI tools, with separate read and write permissions.{{ end }}</p></a>
+<a class="card" href="docs/admin/phpmyadmin/"><h3>phpMyAdmin</h3><p>{{ if $fa }}دیتابیس را از داخل پنل و با ورود خودکار مدیریت کنید.{{ else }}Manage the database from inside the panel with auto-login.{{ end }}</p></a>
+<a class="card" href="docs/admin/telegram-bot/"><h3>{{ if $fa }}ربات و بکاپ تلگرام{{ else }}Telegram bot &amp; backup{{ end }}</h3><p>{{ if $fa }}اعلان، بکاپ زمان‌بندی‌شده و بازیابی از داخل تلگرام.{{ else }}Notifications, scheduled backups and restore from Telegram.{{ end }}</p></a>
+<a class="card" href="docs/admin/api-docs/"><h3>API</h3><p>{{ if $fa }}مرجع کامل API برای ساخت ربات فروش و یکپارچه‌سازی.{{ else }}The full API reference for sales bots and integrations.{{ end }}</p></a>
+</div>
 </section>
-<section style="text-align:center;padding-bottom:64px">
+
+<section class="lp">
+<div class="lp-head"><span class="eyebrow">{{ if $fa }}شروع سریع{{ else }}Quick start{{ end }}</span>
+<h2>{{ if $fa }}سه قدم تا اولین کاربر{{ else }}Three steps to your first user{{ end }}</h2></div>
+<div class="cards">
+<div class="card"><span class="num">1</span><h3>{{ if $fa }}اینباند بسازید{{ else }}Create an inbound{{ end }}</h3><p>{{ if $fa }}پروتکل و پورت و امنیت را انتخاب کنید.{{ else }}Pick a protocol, port and security.{{ end }}</p></div>
+<div class="card"><span class="num">2</span><h3>{{ if $fa }}هاست تعریف کنید{{ else }}Define a host{{ end }}</h3><p>{{ if $fa }}آدرسی که کاربر به آن وصل می‌شود، با چرخش اگر خواستید.{{ else }}The address users connect to, rotating if you like.{{ end }}</p></div>
+<div class="card"><span class="num">3</span><h3>{{ if $fa }}کاربر و اشتراک{{ else }}User &amp; subscription{{ end }}</h3><p>{{ if $fa }}حجم و زمان بدهید و لینک اشتراک را تحویل دهید. تمام.{{ else }}Set traffic and expiry, hand over the link. That is the whole ritual.{{ end }}</p></div>
+</div>
+</section>
+
+<section class="lp">
+<div class="lp-head"><span class="eyebrow">{{ if $fa }}پروتکل‌ها{{ else }}Protocols{{ end }}</span>
+<h2>{{ if $fa }}تقریباً همه‌چیز، در یک فهرست{{ else }}Almost everything, in one list{{ end }}</h2>
+<p>{{ if $fa }}۲۳ پروتکل با ترنسپورت‌های TCP و WS و gRPC و XHTTP و امنیت TLS و REALITY.{{ else }}23 protocols over TCP, WS, gRPC and XHTTP transports, with TLS and REALITY security.{{ end }}</p></div>
+<div class="chips"><span>VLESS</span><span>VMess</span><span>Trojan</span><span>Shadowsocks</span><span>Hysteria2</span><span>WireGuard</span><span>AmneziaWG</span><span>OpenVPN</span><span>OpenConnect</span><span>IKEv2</span><span>L2TP</span><span>SSTP</span><span>AnyTLS</span><span>ShadowTLS</span><span>NaïveProxy</span><span>XHTTP</span><span>REALITY</span><span>SOCKS</span><span>HTTP</span><span>Tunnel</span></div>
+<p style="margin-top:1.4rem"><a class="text-link" href="docs/admin/inbounds/">{{ if $fa }}همه پروتکل‌ها و فیلدهایشان ←{{ else }}Every protocol and its fields →{{ end }}</a></p>
+</section>
+
+<section class="lp faq">
+<div class="lp-head"><span class="eyebrow">{{ if $fa }}پرسش‌ها{{ else }}Questions{{ end }}</span>
+<h2>{{ if $fa }}قبل از اینکه بپرسید{{ else }}Before you ask{{ end }}</h2></div>
+<details><summary>{{ if $fa }}این مستندات برای کدام نسخه است؟{{ else }}Which version do these docs cover?{{ end }}</summary><p>{{ if $fa }}برای نسخه فعلی پنل ربکا؛ هر بخش با اسکرین‌شات واقعی همان نسخه آموزش داده شده و فیلدها یک‌به‌یک توضیح داده شده‌اند.{{ else }}The current Rebecca panel; every section is taught with real screenshots of that version, field by field.{{ end }}</p></details>
+<details><summary>{{ if $fa }}کاربر منقضی چه می‌بیند؟{{ else }}What does an expired user see?{{ end }}</summary><p>{{ if $fa }}یک کانفیگ نمایشی با پیام شما به‌جای نام سرور؛ متن پیام برای منقضی، محدود و غیرفعال جدا تنظیم می‌شود.{{ else }}A placeholder config carrying your message as its name; the text is set separately for expired, limited and disabled users.{{ end }}</p></details>
+<details><summary>{{ if $fa }}نود پشت NAT هم وصل می‌شود؟{{ else }}Can a node behind NAT connect?{{ end }}</summary><p>{{ if $fa }}بله؛ نود معکوس خودش به مستر وصل می‌شود و نیازی به IP عمومی و پورت باز روی نود نیست.{{ else }}Yes; a reverse node dials the master itself, so it needs no public IP or open port.{{ end }}</p></details>
+<details><summary>{{ if $fa }}چند ربات روی یک دامنه می‌نشیند؟{{ else }}Can several bots share one domain?{{ end }}</summary><p>{{ if $fa }}بله؛ هر اپ مسیر وب‌هوک خودش را دارد و کاربر و سوکتش از بقیه ایزوله است.{{ else }}Yes; each app has its own webhook path, isolated user and socket.{{ end }}</p></details>
+</section>
+
+<section class="cta">
 <h2>{{ if $fa }}آماده‌اید؟{{ else }}Ready?{{ end }}</h2>
-<p class="sub" style="margin:auto">{{ if $fa }}مستندات کامل، دوزبانه و با جستجو در دسترس است.{{ else }}The full documentation is bilingual and searchable.{{ end }}</p>
-<div class="cta"><a class="btn primary" href="docs/">{{ if $fa }}رفتن به مستندات{{ else }}Go to the docs{{ end }}</a></div>
+<p>{{ if $fa }}مستندات کامل، دوزبانه و با جستجو در دسترس است.{{ else }}The full documentation is bilingual and searchable.{{ end }}</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="docs/">{{ if $fa }}رفتن به مستندات{{ else }}Go to the docs{{ end }}</a>
+<a class="btn btn-ghost" href="https://github.com/rebeccapanel/Rebecca">GitHub</a>
+</div>
 </section>
-</main>
-<footer><div class="wrap"><span>Rebecca Panel</span><a href="https://github.com/rebeccapanel/Rebecca">GitHub</a><a href="docs/">{{ if $fa }}مستندات{{ else }}Docs{{ end }}</a></div></footer>
+
+<footer>
+<div class="footer-inner">
+<div class="footer-brand"><img src="{{ printf "%slogo.png" $p }}" alt="Rebecca"><b>{{ if $fa }}ربکا{{ else }}Rebecca{{ end }}</b>
+<p>{{ if $fa }}پنل مدیریت پروکسی؛ کاربر، اینباند، نود و اپ خارجی در یک جا.{{ else }}The proxy management panel: users, inbounds, nodes and external apps in one place.{{ end }}</p></div>
+<div class="footer-col"><h3>{{ if $fa }}مستندات{{ else }}Docs{{ end }}</h3><ul>
+<li><a href="docs/users/">{{ if $fa }}کاربران{{ else }}Users{{ end }}</a></li>
+<li><a href="docs/admin/inbounds/">{{ if $fa }}اینباندها{{ else }}Inbounds{{ end }}</a></li>
+<li><a href="docs/admin/nodes/">{{ if $fa }}نودها{{ else }}Nodes{{ end }}</a></li>
+<li><a href="docs/admin/external-apps/">{{ if $fa }}اپ خارجی{{ else }}External apps{{ end }}</a></li></ul></div>
+<div class="footer-col"><h3>{{ if $fa }}مدیریت{{ else }}Admin{{ end }}</h3><ul>
+<li><a href="docs/admin/admins/">{{ if $fa }}ادمین‌ها{{ else }}Admins{{ end }}</a></li>
+<li><a href="docs/admin/monitoring/">{{ if $fa }}مانیتورینگ{{ else }}Monitoring{{ end }}</a></li>
+<li><a href="docs/admin/api-docs/">API</a></li>
+<li><a href="docs/admin/mcp/">MCP</a></li></ul></div>
+<div class="footer-col"><h3>{{ if $fa }}پروژه{{ else }}Project{{ end }}</h3><ul>
+<li><a href="https://github.com/rebeccapanel/Rebecca">GitHub</a></li>
+<li><a href="https://t.me/RebeccaPanel">Telegram</a></li>
+{{ if $fa }}<li><a href="en/">English</a></li>{{ else }}<li><a href="../">فارسی</a></li>{{ end }}</ul></div>
+</div>
+<div class="footer-base"><span>Rebecca Panel</span>
+<span class="route-dots"><i style="--c:#e05260"></i><i style="--c:#4ac78e"></i><i style="--c:#4f9bff"></i><i style="--c:#e8b860"></i><i style="--c:#a9a7a3"></i></span>
+<a href="docs/">{{ if $fa }}مستندات{{ else }}Docs{{ end }}</a></div>
+</footer>
 <script>document.getElementById('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('color-theme',t)}</script>
 </body></html>
