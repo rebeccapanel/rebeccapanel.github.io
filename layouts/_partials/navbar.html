@@ -28,6 +28,9 @@
           <a href="{{ $url }}" hreflang="{{ $lang }}"{{ if eq $lang $.Lang }} aria-current="true"{{ end }}>{{ upper $lang }}</a>
         {{- end }}
       </nav>
+      <a class="rb-icon-btn" href="https://t.me/RebeccaPanel" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+        {{- partial "utils/icon.html" (dict "name" "telegram" "attributes" "height=18") -}}
+      </a>
       <a class="rb-icon-btn" href="https://github.com/rebeccapanel/Rebecca" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         {{- partial "utils/icon.html" (dict "name" "github" "attributes" "height=18") -}}
       </a>
