@@ -120,7 +120,7 @@ footer{margin-top:clamp(2rem,4vw,3rem);background:var(--paper2);border-top:1px s
 @media(max-width:34rem){.footer-inner{grid-template-columns:1fr}.index a{grid-template-columns:2.4rem 1fr}.index .go{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<script>document.documentElement.dataset.theme=localStorage.getItem('color-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<script>(()=>{let s=null;try{s=localStorage.getItem("color-theme")}catch(e){}document.documentElement.dataset.theme=s==="light"||s==="dark"?s:s==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):"dark"})()</script>
 </head>
 <body>
 <header class="site-header"><div class="header-inner">

@@ -48,7 +48,7 @@ params:
     displayLogo: false
     width: wide
   theme:
-    default: light
+    default: dark
     displayToggle: true
   footer:
     enable: false
