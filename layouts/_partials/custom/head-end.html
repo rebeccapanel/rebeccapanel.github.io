@@ -1,0 +1,63 @@
+<meta name="rb-tutorial-version" content="{{ site.Params.tutorialVersion }}" />
+<meta name="rb-admin-only" content="{{ .Params.adminOnly | default false }}" />
+<script>
+	(() => {
+		document.documentElement.dataset.rbPrivileged = "true";
+		try {
+			const mode = localStorage.getItem("color-theme");
+			if (mode === "light" || mode === "dark") {
+				localStorage.setItem("color-theme", mode);
+				setTheme(mode);
+			}
+			if (document.querySelector('meta[name="rb-admin-only"]')?.content === "true") {
+				document.documentElement.dataset.rbAdminPage = "true";
+			}
+		} catch {}
+	})();
+</script>
+<script>
+	/* Search index lives at site root; make its absolute URL subpath-safe (GitHub Pages). */
+	(() => {
+		const origFetch = window.fetch.bind(window);
+		window.fetch = (input, init) => {
+			try {
+				const url = typeof input === "string" ? input : input.url;
+				if (/^\/(fa|en)\.search-data\.json$/.test(url)) {
+					const script = [...document.scripts].find(s => /\.(fa|en)\.search\.|search\.min\./.test(s.src) || s.src.includes(".search."));
+					const base = script ? new URL(".", script.src) : new URL(".", location.href);
+					return origFetch(new URL(url.slice(1), base), init);
+				}
+			} catch {}
+			return origFetch(input, init);
+		};
+	})();
+</script>
+<script>
+	/* Search result links are root-absolute; prefix them for subpath hosting. */
+	(() => {
+		const fix = () => {
+			const script = [...document.scripts].find(s => s.src.includes(".search."));
+			if (!script) return;
+			const base = new URL(".", script.src).pathname;
+			if (base === "/") return;
+			document.querySelectorAll(".hextra-search-results a[href^='/']").forEach(a => {
+				const href = a.getAttribute("href");
+				if (!href.startsWith(base)) a.setAttribute("href", base.replace(/\/$/, "") + href);
+			});
+		};
+		new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
+	})();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const b=document.getElementById('rb-theme'); if(!b) return;
+ b.addEventListener('click',()=>{
+   const dark=document.documentElement.classList.contains('dark');
+   const t=dark?'light':'dark';
+   document.documentElement.classList.remove('light','dark');document.documentElement.classList.add(t);
+   document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;
+   try{localStorage.setItem('color-theme',t)}catch(e){}
+ });
+});
+</script>

@@ -1,0 +1,67 @@
+baseURL: / # relativeURLs: site works under any Pages subpath or custom domain
+title: Rebecca Tutorials
+relativeURLs: true
+enableRobotsTXT: true
+disableKinds: [taxonomy, term, rss]
+defaultContentLanguage: en
+defaultContentLanguageInSubdir: false
+hasCJKLanguage: true
+
+languages:
+  en:
+    languageName: English
+    languageCode: en
+    languageDirection: ltr
+    weight: 1
+    title: Rebecca Tutorials
+    params:
+      tutorialVersion: "2026-10-11 23:59"
+  fa:
+    languageName: فارسی
+    languageCode: fa
+    languageDirection: rtl
+    weight: 2
+    title: راهنمای ربکا
+    params:
+      tutorialVersion: "19-07-1405 23:59"
+
+module:
+  hugoVersion:
+    extended: true
+    min: "0.146.0"
+  imports:
+    - path: github.com/imfing/hextra
+
+markup:
+  highlight:
+    noClasses: false
+  goldmark:
+    renderer:
+      unsafe: true
+
+
+params:
+  description: Practical guides for the Rebecca panel.
+  externalLinkDecoration: true
+  navbar:
+    displayTitle: true
+    displayLogo: false
+    width: wide
+  theme:
+    default: light
+    displayToggle: true
+  footer:
+    enable: false
+  displayUpdatedDate: false
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch:
+      index: content
+      tokenize: forward
+  page:
+    width: wide
+    contextMenu:
+      enable: false
+  toc:
+    displayTags: false
