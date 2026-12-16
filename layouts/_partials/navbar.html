@@ -31,7 +31,7 @@
       <a class="rb-icon-btn" href="https://github.com/rebeccapanel/Rebecca" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         {{- partial "utils/icon.html" (dict "name" "github" "attributes" "height=18") -}}
       </a>
-      {{- partial "theme-toggle.html" (dict "hideLabel" true "iconHeight" 18 "location" "top" "class" "rb-icon-btn") -}}
+      <button type="button" class="rb-icon-btn" id="rb-theme" aria-label="{{ if $fa }}پوسته{{ else }}Theme{{ end }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></button>
     </div>
   </div>
 </header>

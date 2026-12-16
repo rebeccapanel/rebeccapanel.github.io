@@ -3,7 +3,8 @@ title: Rebecca Tutorials
 relativeURLs: true
 enableRobotsTXT: true
 disableKinds: [taxonomy, term, rss]
-defaultContentLanguage: fa
+defaultContentLanguage: en
+defaultContentLanguageInSubdir: false
 hasCJKLanguage: true
 
 languages:

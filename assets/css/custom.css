@@ -251,3 +251,9 @@ html.dark .hextra-sidebar-container>div:has(.hextra-language-switcher){backgroun
 /* Language/theme live in header only — remove sidebar duplicates */
 .hextra-sidebar-container>div:has(.hextra-language-switcher){display:none !important}
 @media(max-width:48rem){.hextra-sidebar-container{background:var(--hx-color-white);box-shadow:0 0 60px rgb(0 0 0/.25)}html.dark .hextra-sidebar-container{background:var(--hx-color-dark)}}
+
+/* Compact docs footer */
+footer{padding-block:.75rem !important}
+footer .hextra-footer, .hextra-footer{padding-block:.5rem !important;font-size:.85rem}
+@media(max-width:48rem){.rb-header-right .hextra-search-wrapper{width:72px}.rb-header-right{gap:.3rem}.rb-lang-switcher a{padding:.25rem .3rem}}
+@media(max-width:26rem){.rb-header-right>a.rb-icon-btn{display:none}.rb-logo-text{font-size:.95rem}}
