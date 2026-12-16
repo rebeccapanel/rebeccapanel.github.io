@@ -1,5 +1,5 @@
-baseURL: / # relativeURLs: site works under any Pages subpath or custom domain
-title: Rebecca Tutorials
+baseURL: https://rebeccapanel.github.io/ # relativeURLs keeps links working under any subpath or custom domain
+title: Rebecca Docs
 relativeURLs: true
 enableRobotsTXT: true
 disableKinds: [taxonomy, term, rss]
@@ -13,7 +13,7 @@ languages:
     languageCode: en
     languageDirection: ltr
     weight: 1
-    title: Rebecca Tutorials
+    title: Rebecca Docs
     params:
       tutorialVersion: "2026-10-11 23:59"
   fa:
