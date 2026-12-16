@@ -38,19 +38,6 @@ markup:
     renderer:
       unsafe: true
 
-menu:
-  main:
-    - identifier: github
-      name: GitHub
-      url: "https://github.com/rebeccapanel/Rebecca"
-      weight: 1
-      params:
-        icon: github
-    - identifier: search
-      name: Search
-      weight: 2
-      params:
-        type: search
 
 params:
   description: Practical guides for the Rebecca panel.

@@ -1,0 +1,37 @@
+{{- $fa := eq .Lang "fa" -}}
+{{- $home := .Site.Home.RelPermalink -}}
+<header class="rb-site-header">
+  <div class="rb-header-inner">
+    <button type="button" aria-label="{{ (T "menu") | default "Menu" }}" aria-expanded="false" class="hextra-hamburger-menu rb-icon-btn rb-hamburger">
+      {{- partial "utils/icon.html" (dict "name" "hamburger-menu" "attributes" "height=20") -}}
+    </button>
+    <a class="rb-header-logo" href="{{ $home }}">
+      <img src="{{ "logo.png" | relURL }}" alt="" width="28" height="28">
+      <span class="rb-logo-text">{{ if $fa }}ربکا{{ else }}Rebecca{{ end }}</span>
+    </a>
+    <nav class="rb-header-nav" aria-label="primary">
+      <a href="{{ "docs/" | relLangURL }}">{{ if $fa }}شروع کار{{ else }}Get started{{ end }}</a>
+      <a href="{{ "docs/users/" | relLangURL }}">{{ if $fa }}راهنماها{{ else }}Guides{{ end }}</a>
+      <a href="{{ "docs/reference/" | relLangURL }}">{{ if $fa }}مرجع{{ else }}Reference{{ end }}</a>
+      <a href="https://github.com/rebeccapanel/Rebecca/releases">{{ if $fa }}دانلود{{ else }}Downloads{{ end }}</a>
+    </nav>
+    <div class="rb-header-right">
+      {{- partial "search.html" (dict "params" dict "location" "navbar") -}}
+      <nav class="rb-lang-switcher" aria-label="language">
+        {{- range .Site.Languages }}
+          {{- $lang := .Lang }}
+          {{- $url := "" }}
+          {{- range $.Translations }}{{ if eq .Lang $lang }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+          {{- if eq $lang $.Lang }}{{ $url = $.RelPermalink }}{{ end }}
+          {{- if not $url }}{{ range $.Site.Home.Translations }}{{ if eq .Lang $lang }}{{ $url = .RelPermalink }}{{ end }}{{ end }}{{ end }}
+          {{- if and (not $url) (eq $lang $.Site.Home.Lang) }}{{ $url = $.Site.Home.RelPermalink }}{{ end }}
+          <a href="{{ $url }}" hreflang="{{ $lang }}"{{ if eq $lang $.Lang }} aria-current="true"{{ end }}>{{ upper $lang }}</a>
+        {{- end }}
+      </nav>
+      <a class="rb-icon-btn" href="https://github.com/rebeccapanel/Rebecca" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        {{- partial "utils/icon.html" (dict "name" "github" "attributes" "height=18") -}}
+      </a>
+      {{- partial "theme-toggle.html" (dict "hideLabel" true "iconHeight" 18 "location" "top" "class" "rb-icon-btn") -}}
+    </div>
+  </div>
+</header>
