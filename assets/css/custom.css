@@ -1,0 +1,167 @@
+
+
+
+
+:root {
+	--primary-hue: 344deg;
+	--primary-saturation: 100%;
+	--primary-lightness: 44%;
+	--rb-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--hx-tracking-tight: 0;
+	--hx-tracking-tighter: 0;
+}
+
+html,
+body {
+	font-family:
+		"Arad", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+		sans-serif;
+	letter-spacing: 0;
+}
+.content {
+	font-family: inherit;
+}
+
+.hextra-nav-container-blur {
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	background-color: var(--hx-color-white);
+}
+
+html.dark .hextra-nav-container-blur {
+	background-color: var(--hx-color-dark) !important;
+}
+
+/* The parent dashboard owns language and theme selection. */
+.hextra-sidebar-container > div:has(.hextra-language-switcher) {
+	display: none;
+}
+
+.rb-panel-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-block: 1rem;
+}
+
+.rb-panel-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.25rem;
+	padding: 0.45rem 0.8rem;
+	border: 1px solid
+		hsl(var(--primary-hue) var(--primary-saturation) var(--primary-lightness));
+	border-radius: 0.375rem;
+	color: hsl(
+		var(--primary-hue) var(--primary-saturation) var(--primary-lightness)
+	);
+	font-weight: 600;
+	text-decoration: none;
+	transition:
+		transform 100ms var(--rb-ease-out),
+		background-color 150ms ease,
+		color 150ms ease;
+}
+
+.rb-panel-button[data-primary="true"] {
+	background: hsl(
+		var(--primary-hue) var(--primary-saturation) var(--primary-lightness)
+	);
+	color: white;
+}
+
+.rb-panel-button:active {
+	transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.rb-panel-button:hover {
+		background: hsl(var(--primary-hue) var(--primary-saturation) 96%);
+	}
+
+	.dark .rb-panel-button:hover {
+		background: hsl(var(--primary-hue) 30% 20%);
+	}
+
+	.rb-panel-button[data-primary="true"]:hover {
+		background: hsl(var(--primary-hue) var(--primary-saturation) 38%);
+	}
+}
+
+html:not([data-rb-privileged="true"])
+	.hextra-sidebar-container
+	li:has(
+		> .hextra-sidebar-item
+			> a:is([href*="/admin/"], [href*="/settings/"])
+	),
+html:not([data-rb-privileged="true"])
+	.hextra-search-results
+	li:has(a:is([href*="/admin/"], [href*="/settings/"])),
+html:not([data-rb-privileged="true"])
+	main
+	li:has(> a[href*="/settings/"]) {
+	display: none;
+}
+
+html:not([data-rb-privileged="true"]) .rb-admin-only {
+	display: none;
+}
+
+html[data-rb-admin-page="true"]:not([data-rb-privileged="true"]) main {
+	visibility: hidden;
+}
+
+.content table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+@media (max-width: 48rem) {
+	.hextra-sidebar-container {
+		transition: transform 220ms var(--rb-ease-out);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rb-panel-button {
+		transition:
+			background-color 100ms ease,
+			color 100ms ease;
+	}
+
+	.rb-panel-button:active {
+		transform: none;
+	}
+}
+
+
+/* Panel screenshots (panel-shot shortcode): real panel UI captured as PNG
+   from the rendered frontend with sample data (panel-mock/screenshots.js). */
+.rb-panel-shot {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin-block: 1.25rem;
+	border: 1px solid #2a2a2e;
+	border-radius: 1rem;
+	background: #101012;
+}
+
+
+@font-face{font-family:Vazirmatn;src:url(../../fonts/Vazirmatn-Regular.ttf);font-weight:400}
+@font-face{font-family:Vazirmatn;src:url(../../fonts/Vazirmatn-Bold.ttf);font-weight:700}
+@font-face{font-family:Vazirmatn;src:url(../../fonts/Vazirmatn-ExtraBold.ttf);font-weight:800}
+.hextra-sidebar-container > div:has(.hextra-language-switcher){display:block !important}
+html,body,.content{font-family:Vazirmatn,Inter,system-ui,sans-serif}
+html,body{overflow-x:clip}
+.rb-fig{margin:1.6rem 0}
+.rb-fig img{width:100%;height:auto;display:block;border:1px solid #e5e5e5;border-radius:12px}
+.dark .rb-fig img{border-color:#333}
+.rb-fig figcaption{margin-top:.9rem;font-size:1rem;color:inherit}
+.rb-fig-notes{list-style:none !important;counter-reset:rbnote;padding:0;margin:0;display:grid;gap:.55rem}
+.rb-fig-notes li::marker{content:none}
+.rb-fig-notes li{counter-increment:rbnote;position:relative;padding-inline-start:2.4rem;line-height:1.9}
+.rb-fig-notes li::before{content:counter(rbnote);position:absolute;inset-inline-start:0;top:.28em;width:1.55rem;height:1.55rem;border-radius:50%;background:#2456E6;color:#fff;font-weight:700;font-size:.85rem;line-height:1.55rem;text-align:center}
+.rb-fig-text{margin:1.2rem 0}

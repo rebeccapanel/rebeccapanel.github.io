@@ -1,0 +1,88 @@
+{{- $fa := eq .Lang "fa" -}}{{- $p := cond $fa "" "../" -}}
+<!doctype html>
+<html lang="{{ .Lang }}" dir="{{ .Language.LanguageDirection }}" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if $fa }}ربکا — پنل مدیریت پروکسی{{ else }}Rebecca — Proxy Panel{{ end }}</title>
+<meta name="description" content="{{ if $fa }}مستندات و راهنمای تصویری پنل ربکا{{ else }}Documentation and visual guides for the Rebecca panel{{ end }}">
+<link rel="icon" href="{{ printf "%slogo.png" $p }}">
+<style>
+@font-face{font-family:Vazirmatn;src:url({{ printf "%sfonts/Vazirmatn-Regular.ttf" $p }});font-weight:400}
+@font-face{font-family:Vazirmatn;src:url({{ printf "%sfonts/Vazirmatn-Bold.ttf" $p }});font-weight:700}
+@font-face{font-family:Vazirmatn;src:url({{ printf "%sfonts/Vazirmatn-ExtraBold.ttf" $p }});font-weight:800}
+:root{--bg:#F3EFE7;--surface:#FBF8F1;--ink:#211D18;--muted:#6B6257;--brick:#9A3B26;--line:#DDD3C2}
+html[data-theme=dark]{--bg:#171512;--surface:#201D19;--ink:#EFE9DC;--muted:#A79C8C;--brick:#D97B5F;--line:#38322B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,system-ui,sans-serif;line-height:1.9}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;gap:14px;padding-top:16px;padding-bottom:16px}
+header img{width:38px;height:38px;object-fit:contain;filter:invert(1)}html[data-theme=dark] header img{filter:none}.brand{white-space:nowrap;font-weight:800;font-size:1.15rem}.brand small{display:block;font-weight:400;color:var(--muted);font-size:.78rem;line-height:1.2}
+nav{margin-inline-start:auto;display:flex;gap:18px;align-items:center;font-size:.95rem}nav button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 14px;font:inherit;cursor:pointer}
+.hero{padding:72px 0 40px;text-align:center}.kicker{color:var(--brick);font-weight:700}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.25;margin:.3em 0;font-weight:800}h1 em{color:var(--brick);font-style:normal}
+.lead{max-width:720px;margin:auto;color:var(--muted);font-size:1.12rem}
+.cta{display:flex;gap:14px;justify-content:center;margin:30px 0 46px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);border-radius:999px;padding:10px 28px;font-weight:700;display:inline-block}.btn.primary{background:var(--brick);border-color:var(--brick);color:#fff}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}.shot img{width:100%;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:56px 0}
+.stats div{padding:22px;text-align:center}.stats b{font-size:1.9rem;display:block;color:var(--brick)}.stats span{color:var(--muted);font-size:.9rem}
+section{padding:34px 0}h2{font-size:1.9rem;margin:.2em 0 .4em}.sub{color:var(--muted);max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}.card .num{color:var(--brick);font-weight:800}.card h3{margin:.4em 0}.card p{color:var(--muted);margin:0}
+.split{display:grid;grid-template-columns:1fr 1.4fr;gap:36px;align-items:center}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.92rem}footer .wrap{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:760px){.grid,.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{padding-top:44px}}
+</style>
+<script>document.documentElement.dataset.theme=localStorage.getItem('color-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header><div class="wrap">
+<img src="{{ printf "%slogo.png" $p }}" alt="Rebecca">
+<div class="brand">{{ if $fa }}ربکا{{ else }}Rebecca{{ end }}<small>{{ if $fa }}پنل مدیریت پروکسی{{ else }}Proxy management panel{{ end }}</small></div>
+<nav>
+<a href="docs/">{{ if $fa }}مستندات{{ else }}Docs{{ end }}</a>
+<a href="https://github.com/rebeccapanel/Rebecca">GitHub</a>
+{{ if $fa }}<a href="en/">English</a>{{ else }}<a href="../">فارسی</a>{{ end }}
+<button id="theme" aria-label="theme">◐</button>
+</nav></div></header>
+<main class="wrap">
+<div class="hero">
+<div class="kicker">{{ if $fa }}مستندات رسمی · فارسی و انگلیسی{{ else }}Official documentation · English &amp; فارسی{{ end }}</div>
+<h1>{{ if $fa }}پنل ربکا، <em>قدم‌به‌قدم</em><br>با تصویر و توضیح{{ else }}The Rebecca panel,<br><em>step by step</em>, in pictures{{ end }}</h1>
+<p class="lead">{{ if $fa }}از ساخت کاربر و اینباند تا نود، HAProxy و اپلیکیشن‌های خارجی؛ هر بخش با اسکرین‌شات واقعی پنل، کادر و شماره و توضیح خواندنی آموزش داده شده است.{{ else }}From users and inbounds to nodes, HAProxy and external apps — every section taught with real panel screenshots, numbered markers and readable explanations.{{ end }}</p>
+<div class="cta"><a class="btn primary" href="docs/">{{ if $fa }}شروع خواندن مستندات{{ else }}Start reading the docs{{ end }}</a>
+<a class="btn" href="https://github.com/rebeccapanel/Rebecca">{{ if $fa }}مخزن گیت‌هاب{{ else }}GitHub repository{{ end }}</a></div>
+<div class="shot"><img src="{{ printf "%sfigs/%s-dashboard-0.webp" $p .Lang }}" alt="Rebecca dashboard"></div>
+</div>
+<div class="stats">
+<div><b>{{ if $fa }}۴۳{{ else }}43{{ end }}</b><span>{{ if $fa }}موضوع آموزشی{{ else }}topics{{ end }}</span></div>
+<div><b>{{ if $fa }}۲{{ else }}2{{ end }}</b><span>{{ if $fa }}زبان: فارسی و انگلیسی{{ else }}languages: fa &amp; en{{ end }}</span></div>
+<div><b>{{ if $fa }}۲۳{{ else }}23{{ end }}</b><span>{{ if $fa }}پروتکل اینباند{{ else }}inbound protocols{{ end }}</span></div>
+<div><b>{{ if $fa }}۲۳۴{{ else }}234{{ end }}</b><span>{{ if $fa }}شکل تصویری حاشیه‌نویسی‌شده{{ else }}annotated figures{{ end }}</span></div>
+</div>
+<section>
+<div class="kicker">{{ if $fa }}از کجا شروع کنم؟{{ else }}Where do I start?{{ end }}</div>
+<h2>{{ if $fa }}مسیر خودتان را انتخاب کنید{{ else }}Pick your path{{ end }}</h2>
+<div class="grid">
+<a class="card" href="docs/users/"><div class="num">01</div><h3>{{ if $fa }}کاربران و اشتراک{{ else }}Users &amp; subscriptions{{ end }}</h3><p>{{ if $fa }}ساخت، تمدید، عملیات گروهی و صفحه اشتراک کاربر.{{ else }}Create, renew, bulk actions and the subscription page.{{ end }}</p></a>
+<a class="card" href="docs/admin/inbounds/"><div class="num">02</div><h3>{{ if $fa }}اینباند و هاست{{ else }}Inbounds &amp; hosts{{ end }}</h3><p>{{ if $fa }}۲۳ پروتکل، ترنسپورت‌ها، REALITY و چرخش آدرس هاست‌ها.{{ else }}23 protocols, transports, REALITY and host rotation.{{ end }}</p></a>
+<a class="card" href="docs/admin/nodes/"><div class="num">03</div><h3>{{ if $fa }}نود و زیرساخت{{ else }}Nodes &amp; infrastructure{{ end }}</h3><p>{{ if $fa }}نود معمولی و معکوس، HAProxy، SSL و مانیتورینگ.{{ else }}Normal and reverse nodes, HAProxy, SSL and monitoring.{{ end }}</p></a>
+<a class="card" href="docs/admin/external-apps/"><div class="num">04</div><h3>{{ if $fa }}اپلیکیشن خارجی{{ else }}External apps{{ end }}</h3><p>{{ if $fa }}ربات و سایت روی همان دامنه پنل، با کاربر ایزوله.{{ else }}Bots and sites on the panel domain, isolated per app.{{ end }}</p></a>
+<a class="card" href="docs/admin/admins/"><div class="num">05</div><h3>{{ if $fa }}ادمین و دسترسی{{ else }}Admins &amp; access{{ end }}</h3><p>{{ if $fa }}نقش‌ها، ۴۵ مجوز، ریسلر و کیف پول.{{ else }}Roles, 45 permissions, resellers and wallet.{{ end }}</p></a>
+<a class="card" href="docs/admin/api-docs/"><div class="num">06</div><h3>{{ if $fa }}API و MCP{{ else }}API &amp; MCP{{ end }}</h3><p>{{ if $fa }}مرجع کامل API و اتصال ابزارهای هوش مصنوعی با MCP.{{ else }}Full API reference and AI tooling over MCP.{{ end }}</p></a>
+</div></section>
+<section class="split">
+<div><div class="kicker">{{ if $fa }}آموزش تصویری{{ else }}Visual teaching{{ end }}</div>
+<h2>{{ if $fa }}هر فیلد، با کادر و شماره{{ else }}Every field, boxed and numbered{{ end }}</h2>
+<p class="sub">{{ if $fa }}اسکرین‌شات‌های واقعی پنل با کادر آبی و نشان شماره مشخص شده‌اند و زیر هر شکل، توضیح همان شماره‌ها به زبان ساده آمده است.{{ else }}Real panel screenshots carry blue boxes and number badges, with the matching explanations right below each figure.{{ end }}</p>
+<p><a class="btn" href="docs/admin/inbounds/">{{ if $fa }}نمونه: ساخت اینباند{{ else }}Example: creating an inbound{{ end }}</a></p></div>
+<div class="shot"><img loading="lazy" src="{{ printf "%sfigs/%s-inbounds-0.webp" $p .Lang }}" alt="Inbounds"></div>
+</section>
+<section style="text-align:center;padding-bottom:64px">
+<h2>{{ if $fa }}آماده‌اید؟{{ else }}Ready?{{ end }}</h2>
+<p class="sub" style="margin:auto">{{ if $fa }}مستندات کامل، دوزبانه و با جستجو در دسترس است.{{ else }}The full documentation is bilingual and searchable.{{ end }}</p>
+<div class="cta"><a class="btn primary" href="docs/">{{ if $fa }}رفتن به مستندات{{ else }}Go to the docs{{ end }}</a></div>
+</section>
+</main>
+<footer><div class="wrap"><span>Rebecca Panel</span><a href="https://github.com/rebeccapanel/Rebecca">GitHub</a><a href="docs/">{{ if $fa }}مستندات{{ else }}Docs{{ end }}</a></div></footer>
+<script>document.getElementById('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('color-theme',t)}</script>
+</body></html>

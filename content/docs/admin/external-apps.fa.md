@@ -1,0 +1,178 @@
+---
+title: "اپلیکیشن‌های خارجی"
+weight: 6
+description: "ربات‌های MirzaBot، Faoxima و AmoBot یا پروژه PHP، Node.js و HTML خود را با دامنه و گواهی SSL، مستقیم روی سرور پنل ربکا اجرا کنید."
+adminOnly: true
+---
+
+با بخش **External Apps** می‌توانید ربات تلگرام یا وب‌اپلیکیشن خود را مستقیم روی همان سرور پنل اجرا کنید؛ بدون Apache و بدون نیاز به سرور جدا. ربات‌های **MirzaBot**، **Faoxima** و **AmoBot** به‌صورت خودکار نصب و اجرا می‌شوند؛ به هر تعدادی که بخواهید. همچنین می‌توانید پروژهٔ سفارشی **PHP**، **Node.js** یا **HTML استاتیک** خود را میزبانی کنید. هر اپلیکیشن دامنه و گواهی خودش را دارد و از بقیهٔ اپلیکیشن‌ها جدا اجرا می‌شود.
+
+
+## پیش‌نیازها
+
+- نصب باینری ربکا؛ External Apps با SQLite کار نمی‌کند.
+- سرور MySQL یا MariaDB؛ هر اپلیکیشن می‌تواند دیتابیس اختصاصی خودش را روی همین سرور داشته باشد.
+- یک گواهی SSL مدیریت‌شدهٔ معتبر برای دامنهٔ اپلیکیشن (با وضعیت **active** یا **expiring**). برای نمایش و انتخاب گواهی در این بخش، روشن بودن «استفاده برای پنل و لینک‌های اشتراک» (**Use for panel and subscriptions**) لازم نیست؛ اما برای اینکه اپلیکیشن با همان گواهی از طریق HTTPS در دسترس باشد، آن گزینه را در [گواهی‌های امنیتی (SSL)](../ssl-certificates/) روشن کنید، مگر اینکه گواهی تنظیم‌شده با ENV از قبل آن دامنه را پوشش دهد. اگر گواهی ندارید، ابتدا آن را در همان بخش بسازید.
+
+
+
+<div class="rb-fig rb-fig-text"><ol class="rb-fig-notes"><li><strong>ربات‌های تلگرام</strong> — <bdi dir="ltr">MirzaBot · Faoxima · AmoBot</bdi></li><li><strong>پروژه سفارشی</strong> — <bdi dir="ltr">PHP / Node.js</bdi></li><li><strong>سایت استاتیک</strong> — <bdi dir="ltr">HTML / CSS / JS</bdi></li><li>هر اپ با کاربر و سوکت جدا اجرا میشه.</li></ol></div>
+
+
+
+<figure class="rb-fig"><img src="/figs/fa-external-apps-1.webp" alt="ورود به External Apps" loading="lazy"><figcaption><ol class="rb-fig-notes"><li>برای ساخت اپ جدید، روی <bdi dir="ltr">Create external app</bdi> بزنید.</li></ol></figcaption></figure>
+
+## قدم ۱: ورود به بخش External Apps
+
+از منوی **System** وارد **External Apps** شوید. در فهرست، نام هر اپلیکیشن، دامنه، نوع اجرا (**Runtime**) و وضعیت آن را می‌بینید. برای ساخت اپلیکیشن جدید روی دکمهٔ ساخت اپلیکیشن بزنید تا پنجرهٔ **Deploy application** باز شود.
+
+{{< panel-shot "external-apps-list" "قدم ۱: ورود به بخش External Apps" >}}
+
+۱. ستون **Application name** نام اپلیکیشن و شناسهٔ داخلی آن را نشان می‌دهد.
+
+۲. ستون **Domain and SSL certificate** دامنه‌ای را نشان می‌دهد که اپلیکیشن روی آن سرو می‌شود.
+
+۳. ستون **Runtime** نوع اجرا را مشخص می‌کند؛ مانند PHP، ‏Node یا تمپلیت رباتی مانند MirzaBot.
+
+۴. ستون **Status** فعال یا غیرفعال بودن اپلیکیشن را نشان می‌دهد.
+
+
+
+<figure class="rb-fig"><img src="/figs/fa-external-apps-2.webp" alt="انتخاب تمپلیت" loading="lazy"><figcaption><ol class="rb-fig-notes"><li><strong><bdi dir="ltr">MirzaBot / Faoxima</bdi></strong> — آخرین نسخه ربات فروش، وبهوک آماده.</li><li><strong><bdi dir="ltr">AmoBot</bdi></strong> — ربات همراه با پنل مدیریت وب.</li><li><strong><bdi dir="ltr">Custom PHP / HTML project</bdi></strong> — پروژه شخصی <bdi dir="ltr">PHP</bdi>، <bdi dir="ltr">Node.js</bdi> یا سایت استاتیک.</li></ol></figcaption></figure>
+
+## قدم ۲: انتخاب تمپلیت و دامنه
+
+در پنجرهٔ **Deploy application** ابتدا تمپلیت و دامنه را مشخص کنید. نمونهٔ زیر نصب MirzaBot را نشان می‌دهد؛ Faoxima نیز همین مراحل را دارد.
+
+{{< panel-shot "external-apps-deploy-mirzabot" "قدم ۲: انتخاب تمپلیت و دامنه" >}}
+
+۱. **Template**: یکی از چهار گزینه را انتخاب کنید: **MirzaBot (latest version)**، **Faoxima (latest source)**، **AmoBot (latest release)** یا **Custom PHP / HTML project**.
+
+۲. **Domain and SSL certificate**: دامنه را از میان گواهی‌های مدیریت‌شدهٔ معتبر (**active** یا **expiring**) انتخاب کنید؛ نام‌های جایگزین گواهی (SAN) هم قابل انتخاب‌اند و گواهی حتی وقتی «استفاده برای پنل و لینک‌های اشتراک» خاموش باشد در فهرست می‌آید. اگر گواهی مناسب ندارید، با **Open SSL Manager** ابتدا آن را بسازید و سپس به این پنجره برگردید. (راهنمای زیر این فیلد هنوز از سرو SNI می‌گوید؛ خود فهرست دیگر آن را لازم ندارد.)
+
+۳. **Telegram bot token**: توکن ربات را از BotFather بگیرید و وارد کنید. توکن مانند رمز عبور است؛ آن را در اختیار دیگران نگذارید.
+
+۴. **Telegram admin ID**: شناسهٔ عددی حساب تلگرام مدیر ربات را وارد کنید.
+
+۵. اگر از قبل بکاپ SQL ربات را دارید، گزینهٔ **I have an existing MirzaBot SQL backup** (برای Faoxima گزینهٔ متناظر آن) را فعال و فایل بکاپ را بارگذاری کنید تا داده‌های قبلی هنگام نصب وارد شوند.
+
+۶. در پایان روی **Deploy** بزنید تا نصب آغاز شود.
+
+{{< callout type="warning" >}}
+اگر هنگام ساخت اپلیکیشن رمز دیتابیس نمایش داده شد، پیش از بستن پنجره آن را ذخیره کنید؛ ربکا آن را برای نمایش دوباره نگه نمی‌دارد.
+{{< /callout >}}
+
+
+
+<figure class="rb-fig"><img src="/figs/fa-external-apps-3.webp" alt="دامنه و گواهی SSL" loading="lazy"><figcaption><ol class="rb-fig-notes"><li><strong>انتخاب گواهی</strong> — یک گواهی فعال رو در <bdi dir="ltr">Domain and SSL certificate</bdi> انتخاب کنید. گواهی ندارید؟ از <bdi dir="ltr">Open SSL Manager</bdi> بسازیدش و سرویس <bdi dir="ltr">SNI</bdi> رو براش فعال کنید.</li><li><strong>دامنه‌های جایگزین</strong> — نام‌های جایگزین گواهی (<bdi dir="ltr">SAN</bdi>) هم در فهرست قابل انتخابن.</li></ol></figcaption></figure>
+
+## قدم ۳: نصب AmoBot
+
+برای AmoBot به‌جای شناسهٔ ادمین، نام کاربری و رمز پنل مدیریت AmoBot را تعیین می‌کنید:
+
+{{< panel-shot "external-apps-deploy-amobot" "قدم ۳: نصب AmoBot" >}}
+
+۱. **Template** و **Domain and SSL certificate** را مانند قدم ۲ انتخاب کنید.
+
+۲. **Telegram bot token**: توکن ربات AmoBot را وارد کنید.
+
+۳. **Panel username**: نام کاربری ورود به پنل AmoBot را تعیین کنید.
+
+۴. **Panel password**: رمز ورود به پنل AmoBot را تعیین کنید؛ رمز باید دست‌کم ۸ نویسه باشد.
+
+۵. روی **Deploy** بزنید. نصب AmoBot ممکن است نسخهٔ PHP سرور را به‌روز کند. پس از پایان نصب، لینک اپلیکیشن را باز کنید و با همین نام کاربری و رمز وارد پنل AmoBot شوید.
+
+
+
+<figure class="rb-fig"><img src="/figs/fa-external-apps-4.webp" alt="نصب MirzaBot یا Faoxima" loading="lazy"><figcaption><ol class="rb-fig-notes"><li><strong><bdi dir="ltr">Telegram bot token</bdi></strong> — توکن رو از <bdi dir="ltr">BotFather</bdi> بگیرید؛ مثل رمز عبوره و نباید منتشر بشه.</li><li><strong><bdi dir="ltr">Telegram admin ID</bdi></strong> — شناسه عددی ادمین تلگرام رو اینجا بنویسید.</li><li><strong>بکاپ <bdi dir="ltr">SQL</bdi></strong> — اگه بکاپ دارید گزینه‌اش رو فعال و فایل رو آپلود کنید؛ وگرنه مستقیم <bdi dir="ltr">Deploy</bdi> بزنید.</li></ol></figcaption></figure>
+
+## قدم ۴: پروژهٔ سفارشی PHP، Node.js یا HTML
+
+با انتخاب **Custom PHP / HTML project** می‌توانید پروژهٔ خود را میزبانی کنید:
+
+{{< panel-shot "external-apps-deploy-custom" "قدم ۴: پروژهٔ سفارشی PHP، Node.js یا HTML" >}}
+
+۱. **Template** را روی **Custom PHP / HTML project** بگذارید و **Domain and SSL certificate** را انتخاب کنید.
+
+۲. **Application name**: نامی روشن برای اپلیکیشن انتخاب کنید؛ همین نام در فهرست اپلیکیشن‌ها دیده می‌شود.
+
+۳. **Runtime**: نوع اجرا را از میان **PHP**، **Node.js** و **Static HTML** انتخاب کنید.
+
+۴. **Project ZIP (optional)**: فایل ZIP پروژه را بارگذاری کنید. بارگذاری ZIP اختیاری است؛ بدون آن نیز اپلیکیشن ساخته می‌شود و می‌توانید فایل‌ها را بعداً از مدیریت فایل اضافه کنید.
+
+۵. **Create a dedicated MySQL / MariaDB database**: اگر پروژه به دیتابیس نیاز دارد، این گزینه را فعال نگه دارید تا برای اپلیکیشن دیتابیس و کاربر جدا ساخته شود.
+
+۶. روی **Deploy** بزنید.
+
+### قواعد فایل ZIP پروژه
+
+- فایل `index.php` یا `index.html` باید در ریشهٔ آرشیو باشد.
+- اگر ZIP بارگذاری نکنید، اپلیکیشن خالی ساخته می‌شود و فایل‌ها را بعداً با **Files** اضافه می‌کنید.
+
+
+
+<figure class="rb-fig"><img src="/figs/fa-external-apps-5.webp" alt="نصب AmoBot" loading="lazy"><figcaption><ol class="rb-fig-notes"><li><strong><bdi dir="ltr">Telegram bot token</bdi></strong> — توکن ربات آموبات رو وارد کنید.</li><li><strong><bdi dir="ltr">Panel username</bdi></strong> — نام کاربری پنل آموبات رو انتخاب کنید.</li><li><strong><bdi dir="ltr">Panel password</bdi></strong> — رمز حداقل ۸ نویسه باشه. بعد از نصب، از لینک اپ وارد پنل آموبات بشید.</li></ol></figcaption></figure>
+
+## قدم ۵: مدیریت اپلیکیشن
+
+از منوی هر اپلیکیشن به گزینه‌های مدیریت دسترسی دارید:
+
+{{< panel-shot "external-apps-actions-menu" "قدم ۵: مدیریت اپلیکیشن" >}}
+
+۱. **Settings**: تنظیمات مسیریابی و محدودیت‌های اپلیکیشن (قدم ۶).
+
+۲. **Domains**: مدیریت دامنه‌های اپلیکیشن.
+
+۳. **Open**: باز کردن اپلیکیشن در مرورگر. برای ربات‌ها گزینهٔ **Open bot** نیز خود ربات را در تلگرام باز می‌کند.
+
+۴. **Disable**: خاموش کردن اپلیکیشن بدون حذف فایل‌ها. برای روشن‌کردن دوباره از گزینهٔ فعال‌سازی همان منو استفاده کنید.
+
+۵. **Delete**: حذف اپلیکیشن و فایل‌های آن. هنگام حذف می‌توانید دیتابیس اختصاصی و کاربر دیتابیس را نگه دارید؛ گواهی SSL همیشه نگه داشته می‌شود.
+
+آیکون‌های کنار هر ردیف نیز دسترسی سریع به دانلود بکاپ دیتابیس، مدیریت فایل و تنظیمات PHP را فراهم می‌کنند:
+
+- **Files**: مدیریت فایل اپلیکیشن که فضای موجود پنجره را پر می‌کند؛ در صفحه‌های باریک، بخش ناوبری آن پنهان می‌شود تا فهرست فایل‌ها و ویرایشگر عرض کافی داشته باشند. فایل‌های متنی مانند PHP، ‏HTML، ‏CSS، جاوااسکریپت، JSON و SQL در ویرایشگر باز می‌شوند؛ پوشه‌ها قابل دانلود نیستند.
+- **PHP settings**: محدودیت منابع، مهلت‌ها، حافظه و اندازهٔ بارگذاری را در بازه‌های امن تنظیم می‌کند. تنظیمات امنیتی و جداسازی قفل‌اند و تغییر نامعتبر به‌صورت خودکار برگردانده می‌شود.
+- **Download SQL backup**: خروجی دیتابیس اپلیکیشن را دانلود می‌کند.
+- **Update**: برای MirzaBot در دسترس است؛ فایل‌های اپلیکیشن را جایگزین می‌کند و `config.php`، دیتابیس و رازهای ربکا را نگه می‌دارد.
+
+{{< callout type="warning" >}}
+پیش از به‌روزرسانی یا حذف اپلیکیشن، بکاپ SQL آن را دانلود کنید و از داشبورد نیز بکاپ پنل بگیرید؛ حذف، فایل‌های اپلیکیشن را پاک می‌کند.
+{{< /callout >}}
+
+
+
+<figure class="rb-fig"><img src="/figs/fa-external-apps-6.webp" alt="پروژه سفارشی PHP / Node.js / HTML" loading="lazy"><figcaption><ol class="rb-fig-notes"><li><strong><bdi dir="ltr">Application name</bdi></strong> — نام اپ رو انتخاب کنید؛ در فهرست اپ‌ها نمایش داده میشه.</li><li><strong><bdi dir="ltr">Runtime</bdi></strong> — از میان <bdi dir="ltr">PHP</bdi>، <bdi dir="ltr">Node.js</bdi> و <bdi dir="ltr">Static HTML</bdi> انتخاب کنید.</li><li><strong><bdi dir="ltr">Project ZIP</bdi></strong> — اختیاریه؛ بدون اون اپ با فایل نمونه ساخته میشه. دیتابیس اختصاصی هم میتونید بسازید.</li></ol></figcaption></figure>
+
+## قدم ۶: تنظیمات اپلیکیشن
+
+در پنجرهٔ **Application settings** رفتار مسیریابی، خطاها و محدودیت‌های اپلیکیشن را تنظیم می‌کنید:
+
+{{< panel-shot "external-apps-app-settings" "قدم ۶: تنظیمات اپلیکیشن" >}}
+
+۱. **Default document**: فایلی که در ریشهٔ اپلیکیشن نمایش داده می‌شود، مانند `index.php` یا `public/index.php`. این فایل باید از قبل وجود داشته باشد.
+
+۲. **Route missing paths to the default document**: برای برنامه‌های front-controller و SPA که مسیرهایی مانند `/users/42` را خودشان مدیریت می‌کنند، این گزینه را فعال کنید.
+
+۳. **Custom 404 document**: فایل HTML دلخواه برای خطای ۴۰۴، مانند `404.html` یا `errors/404.html`.
+
+۴. **Request body limit (MiB)**: بیشترین اندازهٔ درخواست و بارگذاری پذیرفته‌شده بر حسب MiB.
+
+۵. **Static asset cache (seconds)**: مدت کش مرورگر برای فایل‌های استاتیک مانند CSS، جاوااسکریپت و تصاویر بر حسب ثانیه. مقدار ۰ کش مرورگر را غیرفعال می‌کند؛ HTML همیشه دوباره بررسی می‌شود.
+
+۶. روی **Save** بزنید.
+
+
+
+<figure class="rb-fig"><img src="/figs/fa-external-apps-7.webp" alt="مدیریت اپ بعد از نصب" loading="lazy"><figcaption><ol class="rb-fig-notes"><li><bdi dir="ltr">Settings</bdi>، <bdi dir="ltr">Domains</bdi>، باز کردن اپ و ربات، <bdi dir="ltr">Disable</bdi> و <bdi dir="ltr">Delete</bdi>؛ قبل از حذف حتماً بکاپ بگیرید.</li></ol></figcaption></figure>
+
+## نحوهٔ اجرا
+
+- اپلیکیشن‌های استاتیک فرایند پس‌زمینه ندارند.
+- کارگرهای PHP-FPM با رسیدن درخواست آغاز به کار می‌کنند و پس از بیکار شدن متوقف می‌شوند.
+- هر اپلیکیشن کاربر لینوکس و سوکت جدا دارد؛ فایل‌ها و پردازش‌ها میان اپلیکیشن‌ها مشترک نیستند.
+- چند ربات تلگرام می‌توانند با مسیر وبهوک جدا روی یک دامنه کار کنند.
+
+
+<figure class="rb-fig"><img src="/figs/fa-external-apps-8.webp" alt="تنظیمات اپ" loading="lazy"><figcaption><ol class="rb-fig-notes"><li><strong><bdi dir="ltr">Default document</bdi></strong> — فایل پیش‌فرض اپه؛ مثل <bdi dir="ltr">index.php</bdi>.</li><li><strong><bdi dir="ltr">Route missing paths</bdi></strong> — برای <bdi dir="ltr">SPA</bdi> فعالش کنید؛ صفحه <bdi dir="ltr">404</bdi> سفارشی هم همین‌جاست.</li><li><strong><bdi dir="ltr">Performance and limits</bdi></strong> — سقف حجم درخواست و کش فایل‌های استاتیک اینجا تنظیم میشه.</li></ol></figcaption></figure>
+

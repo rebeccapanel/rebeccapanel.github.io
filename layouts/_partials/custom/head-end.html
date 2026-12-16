@@ -1,0 +1,17 @@
+<meta name="rb-tutorial-version" content="{{ site.Params.tutorialVersion }}" />
+<meta name="rb-admin-only" content="{{ .Params.adminOnly | default false }}" />
+<script>
+	(() => {
+		document.documentElement.dataset.rbPrivileged = "true";
+		try {
+			const mode = localStorage.getItem("color-theme");
+			if (mode === "light" || mode === "dark") {
+				localStorage.setItem("color-theme", mode);
+				setTheme(mode);
+			}
+			if (document.querySelector('meta[name="rb-admin-only"]')?.content === "true") {
+				document.documentElement.dataset.rbAdminPage = "true";
+			}
+		} catch {}
+	})();
+</script>
