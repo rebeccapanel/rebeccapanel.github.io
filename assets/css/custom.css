@@ -112,10 +112,57 @@ html[data-rb-admin-page="true"]:not([data-rb-privileged="true"]) main {
 	visibility: hidden;
 }
 
-.content table {
-	display: block;
+/* Tables scroll inside their own wrapper, never the page. */
+.rb-table-wrap {
 	max-width: 100%;
+	margin-block: 1.25rem;
 	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+}
+.rb-table-wrap:focus-visible {
+	outline: 2px solid hsl(var(--primary-hue) var(--primary-saturation) 55%);
+	outline-offset: 2px;
+}
+.content .rb-table-wrap table {
+	display: table;
+	width: max-content;
+	min-width: 100%;
+	margin: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+.content .rb-table-wrap th,
+.content .rb-table-wrap td {
+	min-width: 8rem;
+	padding: 0.65rem 0.85rem;
+	vertical-align: top;
+}
+.content .rb-table-wrap th:first-child,
+.content .rb-table-wrap td:first-child {
+	position: sticky;
+	inset-inline-start: 0;
+	z-index: 1;
+	min-width: 7rem;
+	max-width: 12rem;
+	background: var(--hx-color-white);
+	box-shadow: 1px 0 0 rgb(0 0 0 / 0.08);
+}
+[dir="rtl"] .content .rb-table-wrap th:first-child,
+[dir="rtl"] .content .rb-table-wrap td:first-child {
+	box-shadow: -1px 0 0 rgb(0 0 0 / 0.08);
+}
+html.dark .content .rb-table-wrap th:first-child,
+html.dark .content .rb-table-wrap td:first-child {
+	background: var(--hx-color-dark);
+	box-shadow: 1px 0 0 rgb(255 255 255 / 0.1);
+}
+[dir="rtl"] html.dark .content .rb-table-wrap th:first-child,
+[dir="rtl"] html.dark .content .rb-table-wrap td:first-child,
+html.dark [dir="rtl"] .content .rb-table-wrap th:first-child,
+html.dark [dir="rtl"] .content .rb-table-wrap td:first-child {
+	box-shadow: -1px 0 0 rgb(255 255 255 / 0.1);
 }
 
 @media (max-width: 48rem) {
@@ -167,9 +214,9 @@ html,body{overflow-x:clip}
 .rb-fig-text{margin:1.2rem 0}
 
 /* Header: RebConnect design language, sticky blurred translucent */
-.rb-site-header{--hdr-dim:#5e5e60;position:sticky;top:0;z-index:40;height:64px;background:color-mix(in srgb,#fbfbfa 84%,transparent);border-bottom:1px solid #ededea;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
-html.dark .rb-site-header{--hdr-dim:#8e8c88;background:color-mix(in srgb,#0b0b0c 84%,transparent);border-bottom-color:#1a1a1d}
-@media(prefers-reduced-transparency:reduce){.rb-site-header{background:#fbfbfa;backdrop-filter:none;-webkit-backdrop-filter:none}html.dark .rb-site-header{background:#0b0b0c}}
+.rb-site-header{--hdr-dim:#5e5e60;position:sticky;top:0;z-index:40;height:64px;background:color-mix(in srgb,var(--hx-color-white) 84%,transparent);border-bottom:1px solid transparent;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+html.dark .rb-site-header{--hdr-dim:#8e8c88;background:color-mix(in srgb,var(--hx-color-dark) 84%,transparent)}
+@media(prefers-reduced-transparency:reduce){.rb-site-header{background:var(--hx-color-white);backdrop-filter:none;-webkit-backdrop-filter:none}html.dark .rb-site-header{background:var(--hx-color-dark)}}
 .rb-header-inner{height:100%;max-width:90rem;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem);display:flex;align-items:center;gap:1.25rem}
 .rb-header-logo{display:flex;align-items:center;gap:.6rem;flex:none;color:inherit}
 .rb-header-logo img{width:28px;height:28px;object-fit:contain;filter:invert(1)}
