@@ -112,59 +112,6 @@ html[data-rb-admin-page="true"]:not([data-rb-privileged="true"]) main {
 	visibility: hidden;
 }
 
-/* Tables scroll inside their own wrapper, never the page. */
-.rb-table-wrap {
-	max-width: 100%;
-	margin-block: 1.25rem;
-	overflow-x: auto;
-	overscroll-behavior-x: contain;
-	-webkit-overflow-scrolling: touch;
-	scrollbar-width: thin;
-}
-.rb-table-wrap:focus-visible {
-	outline: 2px solid hsl(var(--primary-hue) var(--primary-saturation) 55%);
-	outline-offset: 2px;
-}
-.content .rb-table-wrap table {
-	display: table;
-	width: max-content;
-	min-width: 100%;
-	margin: 0;
-	border-collapse: separate;
-	border-spacing: 0;
-}
-.content .rb-table-wrap th,
-.content .rb-table-wrap td {
-	min-width: 8rem;
-	padding: 0.65rem 0.85rem;
-	vertical-align: top;
-}
-.content .rb-table-wrap th:first-child,
-.content .rb-table-wrap td:first-child {
-	position: sticky;
-	inset-inline-start: 0;
-	z-index: 1;
-	min-width: 7rem;
-	max-width: 12rem;
-	background: var(--hx-color-white);
-	box-shadow: 1px 0 0 rgb(0 0 0 / 0.08);
-}
-[dir="rtl"] .content .rb-table-wrap th:first-child,
-[dir="rtl"] .content .rb-table-wrap td:first-child {
-	box-shadow: -1px 0 0 rgb(0 0 0 / 0.08);
-}
-html.dark .content .rb-table-wrap th:first-child,
-html.dark .content .rb-table-wrap td:first-child {
-	background: var(--hx-color-dark);
-	box-shadow: 1px 0 0 rgb(255 255 255 / 0.1);
-}
-[dir="rtl"] html.dark .content .rb-table-wrap th:first-child,
-[dir="rtl"] html.dark .content .rb-table-wrap td:first-child,
-html.dark [dir="rtl"] .content .rb-table-wrap th:first-child,
-html.dark [dir="rtl"] .content .rb-table-wrap td:first-child {
-	box-shadow: -1px 0 0 rgb(255 255 255 / 0.1);
-}
-
 @media (max-width: 48rem) {
 	.hextra-sidebar-container {
 		transition: transform 220ms var(--rb-ease-out);
@@ -258,81 +205,6 @@ footer .hextra-footer, .hextra-footer{padding-block:.5rem !important;font-size:.
 @media(max-width:48rem){.rb-header-right .hextra-search-wrapper{width:72px}.rb-header-right{gap:.3rem}.rb-lang-switcher a{padding:.25rem .3rem}}
 @media(max-width:26rem){.rb-header-right>a.rb-icon-btn{display:none}.rb-logo-text{font-size:.95rem}}
 
-/* Phones: every table row becomes a card, with the column header as a label above each value. */
-@media (max-width: 40rem) {
-	.content .rb-table-wrap {
-		overflow: visible;
-		margin-block: 1rem;
-	}
-	.content .rb-table-wrap table,
-	.content .rb-table-wrap tbody {
-		display: block;
-		width: 100%;
-		min-width: 0;
-	}
-	.content .rb-table-wrap thead {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip: rect(0 0 0 0);
-		white-space: nowrap;
-	}
-	.content .rb-table-wrap tr {
-		display: block;
-		margin-bottom: 0.85rem;
-		overflow: hidden;
-		border: 1px solid rgb(0 0 0 / 0.12);
-		border-radius: 0.75rem;
-		background: var(--hx-color-white);
-	}
-	html.dark .content .rb-table-wrap tr {
-		border-color: rgb(255 255 255 / 0.14);
-		background: rgb(255 255 255 / 0.03);
-	}
-	.content .rb-table-wrap td,
-	.content .rb-table-wrap td:first-child {
-		position: static;
-		display: block;
-		min-width: 0;
-		max-width: none;
-		padding: 0.6rem 0.9rem;
-		border: 0;
-		border-top: 1px solid rgb(0 0 0 / 0.08);
-		background: transparent;
-		box-shadow: none;
-		text-align: start !important;
-		overflow-wrap: anywhere;
-	}
-	html.dark .content .rb-table-wrap td {
-		border-top-color: rgb(255 255 255 / 0.1);
-	}
-	.content .rb-table-wrap td::before {
-		content: attr(data-label);
-		display: block;
-		margin-bottom: 0.15rem;
-		font-size: 0.75rem;
-		font-weight: 500;
-		line-height: 1.5;
-		color: rgb(100 100 110);
-	}
-	html.dark .content .rb-table-wrap td::before {
-		color: rgb(160 160 170);
-	}
-	.content .rb-table-wrap td:first-child {
-		border-top: 0;
-		font-weight: 600;
-		background: rgb(0 0 0 / 0.035);
-	}
-	html.dark .content .rb-table-wrap td:first-child {
-		background: rgb(255 255 255 / 0.05);
-	}
-	.content .rb-table-wrap td:empty,
-	.content .rb-table-wrap td[data-label=""]::before {
-		display: none;
-	}
-}
-
 /* Edition labels: {{< edition "premium" >}} / {{< edition "free" >}} */
 .rb-edition {
 	display: inline-block;
@@ -402,4 +274,208 @@ html.dark .rb-footer-brand strong {
 }
 .rb-footer-links a:hover {
 	text-decoration: underline;
+}
+
+/* Flow of steps: {{< rb-flow >}} */
+.content ol.rb-flow {
+	list-style: none;
+	margin: 1.75rem 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+	gap: 0.75rem;
+	counter-reset: none;
+}
+.content ol.rb-flow > li {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	margin: 0;
+	padding: 0.95rem 1rem 1rem;
+	border: 1px solid rgb(0 0 0 / 0.12);
+	border-radius: 0.75rem;
+	background: rgb(0 0 0 / 0.025);
+	font-size: 0.875rem;
+	line-height: 1.7;
+}
+html.dark .content ol.rb-flow > li {
+	border-color: rgb(255 255 255 / 0.14);
+	background: rgb(255 255 255 / 0.04);
+}
+.content ol.rb-flow > li::marker {
+	content: none;
+}
+.content ol.rb-flow .rb-flow-n {
+	display: inline-grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	border-radius: 999px;
+	background: hsl(var(--primary-hue) var(--primary-saturation) 45%);
+	color: #fff;
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+.content ol.rb-flow strong {
+	font-size: 1rem;
+}
+.content ol.rb-flow li > span:last-child {
+	color: rgb(100 100 110);
+}
+html.dark .content ol.rb-flow li > span:last-child {
+	color: rgb(170 170 180);
+}
+
+/* Tables never scroll sideways.
+   Narrow, short tables stay tables and their text wraps.
+   Wide or text-heavy tables (marked rb-cards by the render hook) and every table on a phone
+   become one card per row, with the column header as a label for each value. */
+.rb-table-wrap {
+	max-width: 100%;
+	margin-block: 1.25rem;
+}
+.content .rb-table-wrap table {
+	display: table;
+	width: 100%;
+	margin: 0;
+	table-layout: auto;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+.content .rb-table-wrap th,
+.content .rb-table-wrap td {
+	padding: 0.65rem 0.85rem;
+	vertical-align: top;
+	overflow-wrap: anywhere;
+}
+.content .rb-table-wrap td::before {
+	content: none;
+}
+
+@media (min-width: 40.0625rem) {
+	.content .rb-table-wrap.rb-cards table,
+	.content .rb-table-wrap.rb-cards tbody {
+		display: block;
+		width: 100%;
+	}
+	.content .rb-table-wrap.rb-cards thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+	.content .rb-table-wrap.rb-cards tr {
+		display: block;
+		margin-bottom: 0.85rem;
+		overflow: hidden;
+		border: 1px solid rgb(0 0 0 / 0.12);
+		border-radius: 0.75rem;
+		background: var(--hx-color-white);
+	}
+	html.dark .content .rb-table-wrap.rb-cards tr {
+		border-color: rgb(255 255 255 / 0.14);
+		background: rgb(255 255 255 / 0.03);
+	}
+	.content .rb-table-wrap.rb-cards td {
+		display: grid;
+		grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+		gap: 0.25rem 1rem;
+		padding: 0.6rem 0.95rem;
+		border: 0;
+		border-top: 1px solid rgb(0 0 0 / 0.08);
+		text-align: start !important;
+	}
+	html.dark .content .rb-table-wrap.rb-cards td {
+		border-top-color: rgb(255 255 255 / 0.1);
+	}
+	.content .rb-table-wrap.rb-cards td::before {
+		content: attr(data-label);
+		font-size: 0.8rem;
+		font-weight: 500;
+		line-height: 1.8;
+		color: rgb(100 100 110);
+	}
+	html.dark .content .rb-table-wrap.rb-cards td::before {
+		color: rgb(160 160 170);
+	}
+	.content .rb-table-wrap.rb-cards td:first-child {
+		display: block;
+		border-top: 0;
+		font-weight: 600;
+		background: rgb(0 0 0 / 0.035);
+	}
+	html.dark .content .rb-table-wrap.rb-cards td:first-child {
+		background: rgb(255 255 255 / 0.05);
+	}
+	.content .rb-table-wrap.rb-cards td:first-child::before {
+		display: block;
+		margin-bottom: 0.1rem;
+	}
+	.content .rb-table-wrap.rb-cards td:empty {
+		display: none;
+	}
+}
+
+@media (max-width: 40rem) {
+	.content .rb-table-wrap table,
+	.content .rb-table-wrap tbody {
+		display: block;
+		width: 100%;
+	}
+	.content .rb-table-wrap thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+	.content .rb-table-wrap tr {
+		display: block;
+		margin-bottom: 0.85rem;
+		overflow: hidden;
+		border: 1px solid rgb(0 0 0 / 0.12);
+		border-radius: 0.75rem;
+		background: var(--hx-color-white);
+	}
+	html.dark .content .rb-table-wrap tr {
+		border-color: rgb(255 255 255 / 0.14);
+		background: rgb(255 255 255 / 0.03);
+	}
+	.content .rb-table-wrap td {
+		display: block;
+		padding: 0.6rem 0.9rem;
+		border: 0;
+		border-top: 1px solid rgb(0 0 0 / 0.08);
+		text-align: start !important;
+	}
+	html.dark .content .rb-table-wrap td {
+		border-top-color: rgb(255 255 255 / 0.1);
+	}
+	.content .rb-table-wrap td::before {
+		content: attr(data-label);
+		display: block;
+		margin-bottom: 0.15rem;
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.5;
+		color: rgb(100 100 110);
+	}
+	html.dark .content .rb-table-wrap td::before {
+		color: rgb(160 160 170);
+	}
+	.content .rb-table-wrap td:first-child {
+		border-top: 0;
+		font-weight: 600;
+		background: rgb(0 0 0 / 0.035);
+	}
+	html.dark .content .rb-table-wrap td:first-child {
+		background: rgb(255 255 255 / 0.05);
+	}
+	.content .rb-table-wrap td:empty {
+		display: none;
+	}
 }

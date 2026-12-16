@@ -1,6 +1,8 @@
 {{- $labels := slice -}}
 {{- with .THead }}{{ with index . 0 }}{{ range . }}{{ $labels = $labels | append (.Text | plainify) }}{{ end }}{{ end }}{{ end -}}
-<div class="rb-table-wrap" tabindex="0">
+{{- $cards := ge (len $labels) 4 -}}
+{{- range .TBody }}{{ range . }}{{ if gt (strings.RuneCount (.Text | plainify | htmlUnescape)) 110 }}{{ $cards = true }}{{ end }}{{ end }}{{ end -}}
+<div class="rb-table-wrap{{ if $cards }} rb-cards{{ end }}">
 <table>
   {{- with .THead }}
   <thead>
