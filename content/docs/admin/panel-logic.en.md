@@ -7,7 +7,7 @@ description: "Decide what the panel does in each situation: user lifecycle, admi
 **Panel logic** turns behaviour that used to be fixed in the panel code into rules you can read and change. Every situation — a user reaching the data limit, an admin creating a user, a node reaching its own limit — has a rule for everyone that matches how the panel works today. Add a narrower rule for a role, a service, an admin, or a node, and only they get the new behaviour. There are 27 situations you can change and 14 built-in rules that always apply.
 
 {{< callout type="info" >}}
-Panel logic is available **only in Rebecca Premium**, and only while a valid license is active. The page is in the sidebar under **System → Panel logic** and is shown to `sudo` and `full_access` admins; without an active license it shows "Panel logic rules need an active premium license." and the rules API answers `402`. If the license lapses, your saved rules are kept but the panel quietly goes back to the default rules until the license is active again and the panel is reloaded.
+Panel logic is available **only in Rebecca Premium**, and only while a valid license is active. The page is in the sidebar under **System → Panel logic** and is shown to `sudo` and `full_access` admins; without an active license it shows "Panel logic rules need an active premium license." and the rules API answers `402`. If the license lapses, your saved rules are kept but the panel quietly goes back to the default rules until the license is active again; no reload is needed for that.
 {{< /callout >}}
 
 ## How a rule is chosen
